@@ -36,29 +36,33 @@
   --r:14px; --shadow:0 1px 2px rgba(13,59,68,.08),0 8px 24px rgba(13,59,68,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--reef-2)}
+html{scroll-behavior:smooth;scrollbar-color:var(--line) var(--sand);--ease:cubic-bezier(.16,1,.3,1)}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;caret-color:var(--lagoon)}
+::selection{background:var(--sun);color:var(--reef)}
+a{color:var(--reef-2);text-underline-offset:.18em}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
 .serif{font-family:Fraunces,Georgia,serif}
+.ico{width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em}
 
 /* capa */
 .cover{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:var(--white);background:var(--reef) center/cover no-repeat;isolation:isolate}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,59,68,.25) 10%,rgba(13,59,68,.92));z-index:-1}
 .cover-in{padding:28px 22px 34px;max-width:1180px;margin:0 auto;width:100%}
-.kicker{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;opacity:.9}
-.cover h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(44px,9vw,96px);line-height:.95;margin:.15em 0 .2em;letter-spacing:-.02em}
+.cover h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(44px,9vw,96px);line-height:.95;margin:0 0 .2em;letter-spacing:-.02em;text-wrap:balance}
 .cover h1 em{font-style:italic;color:var(--sun)}
 .cover p{max-width:560px;margin:0;font-size:17px;opacity:.95}
-.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:13px}
-.legend span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,253,248,.14);padding:5px 10px;border-radius:99px;backdrop-filter:blur(4px)}
+.cover .when{margin-top:10px;font-weight:600;font-size:15px;color:#f7d58e;opacity:1}
+.legend{display:flex;gap:8px 10px;flex-wrap:wrap;margin-top:18px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,253,248,.14);padding:5px 11px;border-radius:99px}
 
 /* faixa de datas */
 .days{position:sticky;top:0;z-index:1000;background:rgba(246,239,227,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .days-in{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:1180px;margin:0 auto;scrollbar-width:none}
 .days-in::-webkit-scrollbar{display:none}
-.day-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--white);border-radius:12px;padding:6px 12px 7px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;min-width:74px}
+.day-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--white);border-radius:12px;padding:6px 12px 7px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;min-width:74px;transition:background-color .22s var(--ease),border-color .22s var(--ease),color .22s var(--ease)}
+.day-btn:not(.travel):not([aria-selected=true]):hover{border-color:var(--lagoon)}
+.day-btn small,.day-btn .dot{transition:color .22s,background-color .22s}
+.day-btn.general b .ico{width:20px;height:20px;vertical-align:-3px}
 .day-btn b{display:block;font-family:Fraunces,serif;font-size:22px;font-weight:600;line-height:1.05}
 .day-btn small{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .day-btn[aria-selected=true]{background:var(--reef);border-color:var(--reef);color:var(--white)}
@@ -78,27 +82,39 @@ a{color:var(--reef-2)}
 .hero figcaption{position:absolute;right:8px;bottom:6px;font-size:10.5px;color:#fff;opacity:.85;text-shadow:0 1px 2px #000}
 .hero figcaption a{color:#fff}
 .dayhead{padding:20px 22px 6px}
-.dayhead .kicker{color:var(--clay)}
-.dayhead h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:.2em 0 .25em;letter-spacing:-.01em}
+.dayhead h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:.1em 0 .2em;letter-spacing:-.01em;text-wrap:balance}
 .dayhead h2 em{color:var(--lagoon)}
 .dayhead p{margin:0;color:var(--muted);font-size:16.5px}
+.dayhead .date{color:var(--clay);font-weight:600;font-size:15px;margin:0 0 8px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.tag{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--lagoon-soft);color:var(--reef)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--lagoon-soft);color:var(--reef)}
 .tag.road{background:#f7dcc9;color:#7a2f1c}
 .tag.kids{background:#fbe8b8;color:#6b4a00}
 
 /* maré: elemento assinatura */
 .tide{margin:18px 22px 4px;padding:14px 16px 10px;border-radius:12px;background:linear-gradient(180deg,#e7f3f0,#f4f9f7);border:1px solid #cfe5df}
 .tide-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.tide-top strong{font-family:Fraunces,serif;font-size:20px;font-weight:600;color:var(--reef)}
+.tide-top strong{font-family:Fraunces,serif;font-size:20px;font-weight:600;color:var(--reef);display:inline-flex;align-items:center;gap:8px}
+.tide-top strong .ico{color:var(--lagoon)}
 .tide-top span{font-size:13px;color:var(--muted)}
-.tide svg{display:block;width:100%;height:auto;margin-top:6px}
+.tide svg:not(.ico){display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
+/* momento da maré: a água percorre o dia, a baixa assenta e faz uma onda */
+.tide .curve{animation:tide-draw 1.1s var(--ease) .08s both}
+.tide .water{animation:tide-fill 1.1s var(--ease) .08s both}
+.tide .band{animation:fade-in .45s ease-out .75s both}
+.tide .low{transform-box:fill-box;transform-origin:center;animation:low-pop .4s var(--ease) .9s both}
+.tide .ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:ripple 1.5s ease-out 1.05s}
+@keyframes tide-draw{from{stroke-dashoffset:1}}
+@keyframes tide-fill{from{clip-path:inset(0 100% 0 0)}}
+@keyframes fade-in{from{opacity:0}}
+@keyframes low-pop{from{transform:scale(0)}}
+@keyframes ripple{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
 .tide .note{font-size:12px;color:var(--muted);margin:2px 0 0}
 .tide.weak{background:#f5f1ea;border-color:var(--line)}
 
 /* plano A/B */
 .plans{display:flex;gap:6px;margin:16px 22px 0;padding:4px;background:var(--sand);border-radius:12px;width:max-content;max-width:calc(100% - 44px)}
-.plans button{border:0;background:transparent;font:inherit;font-weight:600;font-size:14px;padding:7px 14px;border-radius:9px;cursor:pointer;color:var(--muted)}
+.plans button{border:0;background:transparent;font:inherit;font-weight:600;font-size:14px;padding:9px 14px;border-radius:9px;cursor:pointer;color:var(--muted);transition:background-color .2s var(--ease),color .2s,box-shadow .2s}
 .plans button[aria-pressed=true]{background:var(--white);color:var(--reef);box-shadow:var(--shadow)}
 
 /* linha do tempo */
@@ -113,10 +129,12 @@ a{color:var(--reef-2)}
 .what h3{margin:0;font-size:17px;font-weight:700}
 .what p{margin:3px 0 0;color:var(--muted);font-size:15px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:var(--white);color:var(--reef);text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:var(--white);color:var(--reef);text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s}
 .btn:hover{border-color:var(--lagoon);background:#f2faf8}
+.btn:active{background:var(--lagoon-soft)}
 .btn.go{background:var(--reef);color:#fff;border-color:var(--reef)}
 .btn.go:hover{background:var(--reef-2)}
+@media (pointer:coarse){.btn{min-height:40px;padding:8px 13px;font-size:14px}}
 
 /* dicas */
 .tips{margin:4px 22px 0;padding:16px 18px;border-radius:12px;background:#fff7e6;border:1px solid #f2dfb4}
@@ -149,14 +167,19 @@ a{color:var(--reef-2)}
 .check label{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--sand-2);cursor:pointer;font-size:15px}
 .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--lagoon)}
 .check label small{display:block;color:var(--muted);font-size:12.5px}
-.check label:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.check label span{text-decoration:line-through;text-decoration-color:transparent;transition:color .25s,text-decoration-color .25s}
+.check label:has(input:checked) span{text-decoration-color:currentColor;color:var(--muted)}
+.check .sub b{color:var(--reef);font-weight:600}
 .progress{height:6px;background:var(--sand-2);border-radius:99px;overflow:hidden;margin:6px 0 4px}
-.progress i{display:block;height:100%;background:var(--lagoon);width:0;transition:width .3s}
+.progress i{display:block;height:100%;background:var(--lagoon);width:100%;transform-origin:left;transform:scaleX(0);transition:transform .5s var(--ease),background-color .3s}
+.progress.done i{background:var(--sun)}
 
 /* visão geral */
 .overview{padding:20px 22px 24px}
 .ov-row{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--sand-2);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font:inherit;color:inherit}
+.ov-row h3{transition:color .15s}
 .ov-row:hover h3{color:var(--lagoon)}
+.ov-row .lt{display:inline-flex;align-items:center;gap:5px}
 .ov-row .d{font-family:Fraunces,serif;font-size:26px;font-weight:600;color:var(--reef);line-height:1}
 .ov-row .d small{display:block;font:500 12px Figtree,sans-serif;color:var(--muted)}
 .ov-row h3{margin:0;font-size:16.5px}
@@ -169,7 +192,26 @@ dialog::backdrop{background:rgba(10,30,35,.86)}
 dialog img{max-width:100%;max-height:82vh;display:block;border-radius:10px}
 dialog p{color:#e8efee;font-size:13px;margin:8px 2px}
 dialog p a{color:#fff}
-dialog button{position:absolute;top:8px;right:8px;border:0;background:rgba(0,0,0,.5);color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+dialog button{position:absolute;top:8px;right:8px;border:0;background:rgba(0,0,0,.55);color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+dialog button .ico{width:20px;height:20px}
+dialog[open]{animation:lb-in .32s var(--ease)}
+dialog[open]::backdrop{animation:fade-in .25s ease-out}
+@keyframes lb-in{from{opacity:0;transform:scale(.96)}}
+
+/* troca de dia: o conteúdo entra pelo lado do calendário (animação em JS, não bloqueia toques) */
+
+/* pinos chegam ao mapa na ordem do dia */
+.pin{animation:pin-in .45s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms + .2s)}
+@keyframes pin-in{from{opacity:0;scale:.3}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tide .curve,.tide .water,.tide .low,.pin{animation:fade-in .3s ease-out both}
+  .tide .band{animation-delay:0s}
+  .tide .ripple{animation:none}
+  .strip img{transition:none}
+  dialog[open]{animation:fade-in .2s ease-out}
+}
 
 footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
 footer details{margin-top:8px}
@@ -181,12 +223,10 @@ footer details{margin-top:8px}
 
 <header class="cover" id="cover">
   <div class="cover-in">
-    <div class="kicker">Paraíba e Rio Grande do Norte · 25 a 31 de dezembro de 2026</div>
     <h1>João Pessoa,<br><em>no ritmo da maré</em></h1>
     <p>Sete dias pensados em volta da maré baixa: é ela que abre as piscinas naturais, a areia no meio do mar e o caminho até a Baía dos Golfinhos.</p>
-    <div class="legend">
-      <span>🌊 Maré baixa do dia</span><span>🚗 Dia de estrada</span><span>🧒 Bom para as crianças</span>
-    </div>
+    <p class="when">25 a 31 de dezembro de 2026 · Paraíba e Rio Grande do Norte</p>
+    <div class="legend" id="legend"></div>
   </div>
 </header>
 
@@ -201,7 +241,7 @@ footer details{margin-top:8px}
     <div id="map" role="region" aria-label="Mapa"></div>
     <div class="card check" id="checklist">
       <h3>Antes de ir</h3>
-      <p class="sub">Fica salvo neste aparelho.</p>
+      <p class="sub"><b id="progTxt"></b> · fica salvo neste aparelho.</p>
       <div class="progress" aria-hidden="true"><i id="prog"></i></div>
       <div id="checkItems"></div>
     </div>
@@ -213,7 +253,7 @@ footer details{margin-top:8px}
   <details><summary>Créditos das fotos (Wikimedia Commons)</summary><ul id="credits"></ul></details>
 </footer>
 
-<dialog id="lb"><button type="button" aria-label="Fechar" onclick="lb.close()">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+<dialog id="lb"><button type="button" aria-label="Fechar" onclick="lb.close()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -347,22 +387,33 @@ const gmaps = c => `https://www.google.com/maps/search/?api=1&query=${c[0]},${c[
 const waze = c => `https://waze.com/ul?ll=${c[0]},${c[1]}&navigate=yes`;
 const credit = k => { const p=PHOTOS[k]; return p?`Foto: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.by||"Wikimedia Commons")}</a> · ${esc(p.lic)}`:""; };
 
+const ICON={
+  wave:'<path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
+  road:'<path d="M3 13l2-6h14l2 6v5H3zM3 13h18"/><circle cx="7.5" cy="15.5" r=".6"/><circle cx="16.5" cy="15.5" r=".6"/>',
+  kids:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8.5v6M7.5 11l4.5-2 4.5 2M9.5 21l2.5-6.5 2.5 6.5"/>',
+  list:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>'
+};
+const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+const DOW={dom:"Domingo",seg:"Segunda",ter:"Terça",qua:"Quarta",qui:"Quinta",sex:"Sexta","sáb":"Sábado"};
+const narrow = matchMedia("(max-width:560px)");
+const still = matchMedia("(prefers-reduced-motion:reduce)");
+
 /* curva de maré (ilustrativa: semidiurna, período 12h25) */
 function tideSVG(td){
   const [hh,mm]=td.t.split(":").map(Number), low=hh+mm/60, P=12.42, lowH=td.h, highH=2.2;
-  const x0=5,x1=19,W=600,H=120,pad=20;
+  const x0=5,x1=19,W=narrow.matches?360:600,H=120,pad=narrow.matches?14:20;
   const X=t=>pad+(t-x0)/(x1-x0)*(W-2*pad), Y=h=>H-18-(h/2.4)*(H-34);
   const f=t=>lowH+(highH-lowH)*(1-Math.cos(2*Math.PI*(t-low)/P))/2;
   let d="";for(let t=x0;t<=x1+.001;t+=.1){d+=(d?"L":"M")+X(t).toFixed(1)+","+Y(f(t)).toFixed(1)}
   const area=d+`L${X(x1)},${H-18}L${X(x0)},${H-18}Z`;
   const w0=Math.max(x0,low-2),w1=Math.min(x1,low+1.5);
-  let ticks="";for(let t=6;t<=18;t+=3)ticks+=`<text x="${X(t)}" y="${H-3}" text-anchor="middle" font-size="11" fill="#5d6b6e">${t}h</text>`;
+  const fs=narrow.matches?12.5:11;let ticks="";for(let t=6;t<=18;t+=3)ticks+=`<text x="${X(t)}" y="${H-3}" text-anchor="middle" font-size="${fs}" fill="#5d6b6e">${t}h</text>`;
   const lx=X(Math.min(Math.max(low,x0),x1)), ly=Y(lowH);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva de maré ilustrativa, maré baixa às ${td.t}">
    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a8a" stop-opacity=".45"/><stop offset="1" stop-color="#1f8a8a" stop-opacity=".05"/></linearGradient></defs>
-   ${td.good&&low<x1?`<rect x="${X(w0)}" y="6" width="${X(w1)-X(w0)}" height="${H-24}" rx="6" fill="#f2b441" opacity=".22"/><text x="${(X(w0)+X(w1))/2}" y="19" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">melhor janela</text>`:""}
-   <path d="${area}" fill="url(#g)"/><path d="${d}" fill="none" stroke="#14525d" stroke-width="2.2"/>
-   ${low<=x1?`<circle cx="${lx}" cy="${ly}" r="5.5" fill="#c4553a" stroke="#fff" stroke-width="2"/>`:""}
+   ${td.good&&low<x1?`<g class="band"><rect x="${X(w0)}" y="6" width="${X(w1)-X(w0)}" height="${H-24}" rx="6" fill="#f2b441" opacity=".22"/><text x="${(X(w0)+X(w1))/2}" y="19" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#8a5a00">melhor janela</text></g>`:""}
+   <path class="water" d="${area}" fill="url(#g)"/><path class="curve" d="${d}" pathLength="1" stroke-dasharray="1" fill="none" stroke="#14525d" stroke-width="2.2"/>
+   ${low<=x1?`<circle class="ripple" cx="${lx}" cy="${ly}" r="5.5" fill="none" stroke="#c4553a" stroke-width="1.5"/><circle class="low" cx="${lx}" cy="${ly}" r="5.5" fill="#c4553a" stroke="#fff" stroke-width="2"/>`:""}
    ${ticks}</svg>`;
 }
 
@@ -370,27 +421,27 @@ function tideSVG(td){
 const map = L.map("map",{scrollWheelZoom:false,zoomControl:true}).setView([-7.05,-34.86],10);
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Mapa &copy; Esri, HERE, Garmin, OpenStreetMap'}).addTo(map);
 const layer = L.layerGroup().addTo(map);
-const icon=(n,cls)=>L.divIcon({className:"",html:`<div class="pin ${cls}"><span>${n}</span></div>`,iconSize:[28,28],iconAnchor:[14,28],popupAnchor:[0,-26]});
+const icon=(n,cls,i=0)=>L.divIcon({className:"",html:`<div class="pin ${cls}" style="--i:${i}"><span>${n}</span></div>`,iconSize:[28,28],iconAnchor:[14,28],popupAnchor:[0,-26]});
 function popup(p){return `<b>${esc(p.n)}</b><a href="${gmaps(p.c)}" target="_blank" rel="noopener">Google Maps</a> · <a href="${waze(p.c)}" target="_blank" rel="noopener">Waze</a>`}
 function drawDay(stops){
   layer.clearLayers();
   const pts=[];let n=0;
   stops.forEach(s=>{if(!s.p)return;const p=P[s.p];n++;pts.push(p.c);
-    L.marker(p.c,{icon:icon(n,s.key?"key":""),title:p.n}).bindPopup(popup(p)).addTo(layer);});
+    L.marker(p.c,{icon:icon(n,s.key?"key":"",n-1),title:p.n}).bindPopup(popup(p)).addTo(layer);});
   if(pts.length>1)L.polyline(pts,{color:"#14525d",weight:2.5,dashArray:"5 7",opacity:.7}).addTo(layer);
-  map.invalidateSize();if(pts.length)map.flyToBounds(L.latLngBounds(pts).pad(pts.length>1?.35:2),{duration:.8,maxZoom:14});
+  map.invalidateSize();if(pts.length){const b=L.latLngBounds(pts).pad(pts.length>1?.35:2);still.matches?map.fitBounds(b,{maxZoom:14,animate:false}):map.flyToBounds(b,{duration:.8,maxZoom:14})}
 }
 function drawAll(){
   layer.clearLayers();const pts=[];
-  DAYS.forEach(d=>{const st=d.plans?d.plans.A.stops:d.stops;st.forEach(s=>{if(!s.p)return;const p=P[s.p];pts.push(p.c);
-    L.marker(p.c,{icon:icon(d.id,"key"),title:p.n}).bindPopup(`<small>Dia ${d.id}</small>`+popup(p)).addTo(layer);});});
+  DAYS.forEach((d,di)=>{const st=d.plans?d.plans.A.stops:d.stops;st.forEach(s=>{if(!s.p)return;const p=P[s.p];pts.push(p.c);
+    L.marker(p.c,{icon:icon(d.id,"key",di),title:p.n}).bindPopup(`<small>Dia ${d.id}</small>`+popup(p)).addTo(layer);});});
   map.invalidateSize();map.fitBounds(L.latLngBounds(pts).pad(.08));
   $("#mapTitle").textContent="Todos os lugares";
 }
 
 /* ---------- render ---------- */
 const tabs=$("#dayTabs");
-tabs.innerHTML=`<button class="day-btn general" role="tab" data-id="geral" aria-selected="false"><b>☰</b><small>Visão geral</small></button>
+tabs.innerHTML=`<button class="day-btn general" role="tab" data-id="geral" aria-selected="false"><b>${ico("list")}</b><small>Visão geral</small></button>
 <div class="day-btn travel" aria-hidden="true"><b>24</b><small>qui · chegada</small></div>`+
 DAYS.map(d=>`<button class="day-btn" role="tab" data-id="${d.id}" aria-selected="false"><b>${d.id}</b><small><span class="dot"></span>${d.dow} · ${d.label}</small></button>`).join("")+
 `<div class="day-btn travel" aria-hidden="true"><b>01</b><small>sex · volta</small></div>`;
@@ -412,11 +463,11 @@ function renderDay(d,plan){
   const td=d.tide;
   $("#content").innerHTML=`<article class="card">
    <figure class="hero" style="background-image:url('${img(hero)}')" role="img" aria-label="${esc(d.label)}"><figcaption>${credit(hero)}</figcaption></figure>
-   <div class="dayhead"><div class="kicker">${d.dow}, ${d.id} de dezembro${d.label==="Natal"||d.label==="Réveillon"?" · "+d.label:""}</div>
-     <h2>${d.title}</h2><p>${esc(d.lead)}</p>
-     <div class="tags">${d.tags.map(([c,t])=>`<span class="tag ${c}">${t}</span>`).join("")}</div></div>
+   <div class="dayhead">
+     <h2>${d.title}</h2><p class="date">${DOW[d.dow]||d.dow}, ${d.id} de dezembro${d.label==="Natal"||d.label==="Réveillon"?" · "+d.label:""}</p><p>${esc(d.lead)}</p>
+     <div class="tags">${d.tags.map(([c,t])=>`<span class="tag ${c}">${ICON[c]?ico(c):""}${t.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,"")}</span>`).join("")}</div></div>
    ${d.plans?`<div class="plans" role="group" aria-label="Escolha o plano">${Object.entries(d.plans).map(([k,v])=>`<button type="button" data-plan="${k}" aria-pressed="${k===key}">${v.label}</button>`).join("")}</div>`:""}
-   <div class="tide${td.good?"":" weak"}"><div class="tide-top"><strong>🌊 Maré baixa às ${td.t.replace(":","h")}</strong><span>${td.h.toFixed(1).replace(".",",")} m${td.where?" · "+td.where:""}</span></div>
+   <div class="tide${td.good?"":" weak"}"><div class="tide-top"><strong>${ico("wave")}Maré baixa às ${td.t.replace(":","h")}</strong><span>${td.h.toFixed(1).replace(".",",")} m${td.where?" · "+td.where:""}</span></div>
      ${tideSVG(td)}<p class="note">${td.note||"Curva ilustrativa. A faixa amarela marca a melhor hora para estar na água."}</p></div>
    ${stopsHTML(stops)}
    <div class="tips"><h4>Dicas</h4><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
@@ -426,23 +477,38 @@ function renderDay(d,plan){
   drawDay(stops);
 }
 function renderOverview(){
-  $("#content").innerHTML=`<article class="card"><div class="dayhead"><div class="kicker">Visão geral</div><h2>Sete dias, <em>uma maré por vez</em></h2>
+  $("#content").innerHTML=`<article class="card"><div class="dayhead"><h2>Sete dias, <em>uma maré por vez</em></h2>
    <p>Os passeios de barco ficaram nos dias em que a maré baixa cai no fim da manhã. Toque num dia para ver os detalhes.</p></div>
    <div class="overview">${DAYS.map(d=>`<button class="ov-row" type="button" data-go="${d.id}"><div class="d">${d.id}<small>${d.dow}</small></div>
-     <div><h3>${d.title.replace(/<[^>]+>/g,"")}</h3><p>${esc(d.lead.split(". ")[0].replace(/\.$/,""))}.</p></div><span class="lt">🌊 ${d.tide.t.replace(":","h")}</span></button>`).join("")}</div></article>`;
+     <div><h3>${d.title.replace(/<[^>]+>/g,"")}</h3><p>${esc(d.lead.split(". ")[0].replace(/\.$/,""))}.</p></div><span class="lt">${ico("wave")}${d.tide.t.replace(":","h")}</span></button>`).join("")}</div></article>`;
   drawAll();
 }
 function go(id,scroll){
   tabs.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===id));
   const sel=tabs.querySelector(`[data-id="${id}"]`);sel&&sel.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
-  if(id==="geral")renderOverview();else renderDay(DAYS.find(d=>d.id===id));
+  const idx=k=>k==="geral"?-1:DAYS.findIndex(d=>d.id===k);
+  const update=()=>{
+    if(id==="geral")renderOverview();else renderDay(DAYS.find(d=>d.id===id));
+    if(scroll){const top=$(".days").offsetTop;if(scrollY>top)scrollTo({top,behavior:"instant"})}
+  };
+  update();
+  // troca animada só quando o dia muda de fato; a primeira abertura entra direto
+  if(current!==null&&current!==id)slideIn(idx(id)<idx(current)?-1:1);
+  current=id;
   history.replaceState(null,"","#"+id);
-  if(scroll){const top=$(".days").offsetTop;if(scrollY>top)scrollTo({top})}
 }
+let current=null;
+function slideIn(dir){
+  const el=$("#content");
+  el.getAnimations().forEach(a=>a.cancel());
+  el.animate(still.matches?[{opacity:.3},{opacity:1}]:[{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:"none"}],
+    {duration:still.matches?200:380,easing:"cubic-bezier(.16,1,.3,1)"});
+}
+narrow.addEventListener("change",()=>{if(current&&current!=="geral")renderDay(DAYS.find(d=>d.id===current))});
 $("#content").addEventListener("click",e=>{
-  const pb=e.target.closest("[data-plan]");if(pb){localStorage.setItem("plan29",pb.dataset.plan);renderDay(DAYS.find(d=>d.id==="29"),pb.dataset.plan);return}
-  const f=e.target.closest("[data-fly]");if(f){const p=P[f.dataset.fly];map.flyTo(p.c,15,{duration:.8});
-    layer.eachLayer(l=>{if(l.getLatLng&&l.getLatLng().lat===p.c[0])l.openPopup()});if(innerWidth<980)$("#map").scrollIntoView({behavior:"smooth",block:"center"});return}
+  const pb=e.target.closest("[data-plan]");if(pb){localStorage.setItem("plan29",pb.dataset.plan);renderDay(DAYS.find(d=>d.id==="29"),pb.dataset.plan);slideIn(pb.dataset.plan==="B"?1:-1);return}
+  const f=e.target.closest("[data-fly]");if(f){const p=P[f.dataset.fly];still.matches?map.setView(p.c,15,{animate:false}):map.flyTo(p.c,15,{duration:.8});
+    layer.eachLayer(l=>{if(l.getLatLng&&l.getLatLng().lat===p.c[0])l.openPopup()});if(innerWidth<980)$("#map").scrollIntoView({behavior:still.matches?"auto":"smooth",block:"center"});return}
   const ph=e.target.closest("[data-photo]");if(ph){const k=ph.dataset.photo;$("#lbImg").src=img(k);$("#lbCap").innerHTML=credit(k);lb.showModal();return}
   const g=e.target.closest("[data-go]");if(g)go(g.dataset.go,true);
 });
@@ -452,10 +518,11 @@ const lb=$("#lb");lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
 /* checklist */
 const saved=JSON.parse(localStorage.getItem("jp-check")||"{}");
 $("#checkItems").innerHTML=CHECK.map(([k,t,s])=>`<label><input type="checkbox" data-k="${k}" ${saved[k]?"checked":""}><span>${esc(t)}${s?`<small>${esc(s)}</small>`:""}</span></label>`).join("");
-const prog=()=>{const n=Object.values(saved).filter(Boolean).length;$("#prog").style.width=(n/CHECK.length*100)+"%"};
+const prog=()=>{const n=CHECK.filter(([k])=>saved[k]).length,all=CHECK.length;$("#prog").style.transform=`scaleX(${n/all})`;$("#prog").parentNode.classList.toggle("done",n===all);$("#progTxt").textContent=n===all?"Tudo pronto":`${n} de ${all} feitos`};
 $("#checkItems").addEventListener("change",e=>{saved[e.target.dataset.k]=e.target.checked;localStorage.setItem("jp-check",JSON.stringify(saved));prog()});prog();
 
 /* capa e créditos */
+$("#legend").innerHTML=`<span>${ico("wave")}Maré baixa do dia</span><span>${ico("road")}Dia de estrada</span><span>${ico("kids")}Bom para as crianças</span>`;
 $("#cover").style.backgroundImage=`url('${img("areia_1")}')`;
 $("#credits").innerHTML=Object.entries(PHOTOS).map(([k,p])=>`<li><a href="${p.page}" target="_blank" rel="noopener">${esc(decodeURIComponent(p.page.split("File:")[1]||k).replace(/_/g," "))}</a> · ${esc(p.by)} · ${esc(p.lic)}</li>`).join("");
 
