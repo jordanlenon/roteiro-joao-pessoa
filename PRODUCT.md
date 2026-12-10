@@ -12,7 +12,7 @@ A família que faz a viagem (um adulto com duas crianças pequenas), consultando
 
 ## Product Purpose
 
-Roteiro interativo de 25 a 31 de dezembro em João Pessoa (PB), com um bate-volta a Pipa (RN) no dia 26. Os dias 24 (chegada) e 01 (volta) aparecem apenas como dias de viagem. Sucesso é abrir o site e saber em segundos o plano do dia, a melhor janela de maré e como chegar a cada parada.
+Roteiro interativo de 25 a 28 de dezembro em João Pessoa (PB), com um bate-volta a Pipa (RN) no dia 26. Os dias 24 (chegada) e 29 (volta) aparecem apenas como dias de viagem. Sucesso é abrir o site e saber em segundos o plano do dia, a melhor janela de maré e como chegar a cada parada.
 
 ## Positioning
 
@@ -22,7 +22,7 @@ O roteiro é organizado pela maré: cada dia mostra a curva da maré e a melhor 
 
 - Aberto no celular, muitas vezes com sinal fraco; abre direto no dia de hoje durante a viagem.
 - As paradas têm links para Waze e Google Maps e um mapa (Leaflet com mapa base da Esri).
-- O dia 29 tem dois planos (A e B) e a escolha fica salva no aparelho; há um checklist salvo no aparelho.
+- Há um checklist salvo no aparelho. O código ainda aceita um dia com dois planos (A e B), sem uso no momento.
 - Publicado no GitHub Pages a partir de um repositório público.
 
 ## Capabilities and Constraints

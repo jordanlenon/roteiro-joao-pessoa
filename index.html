@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>João Pessoa · 25 a 31 de dezembro</title>
+<title>João Pessoa · 25 a 28 de dezembro</title>
 <meta name="theme-color" content="#0d3b44">
-<meta name="description" content="Roteiro de 7 dias por João Pessoa e Pipa, organizado pela maré baixa: piscinas naturais, peixe-boi, pôr do sol e Réveillon, com mapa e dicas de cada dia.">
+<meta name="description" content="Roteiro de 4 dias por João Pessoa e Pipa, organizado pela maré baixa: piscinas naturais, golfinhos, Areia Vermelha e pôr do sol, com mapa e dicas de cada dia.">
 <link rel="canonical" href="https://jordanlenon.github.io/roteiro-joao-pessoa/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Roteiro João Pessoa">
 <meta property="og:url" content="https://jordanlenon.github.io/roteiro-joao-pessoa/">
-<meta property="og:title" content="João Pessoa, no ritmo da maré · 25 a 31 de dezembro">
-<meta property="og:description" content="Sete dias de piscinas naturais, Pipa, peixe-boi e Réveillon, com mapa e maré de cada dia.">
+<meta property="og:title" content="João Pessoa, no ritmo da maré · 25 a 28 de dezembro">
+<meta property="og:description" content="Quatro dias de piscinas naturais, Pipa e Areia Vermelha, com mapa e maré de cada dia.">
 <meta property="og:image" content="https://jordanlenon.github.io/roteiro-joao-pessoa/og.jpg">
 <meta property="og:image:secure_url" content="https://jordanlenon.github.io/roteiro-joao-pessoa/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vista aérea da Areia Vermelha com o título João Pessoa, no ritmo da maré">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="João Pessoa, no ritmo da maré · 25 a 31 de dezembro">
-<meta name="twitter:description" content="Sete dias de piscinas naturais, Pipa, peixe-boi e Réveillon, com mapa e maré de cada dia.">
+<meta name="twitter:title" content="João Pessoa, no ritmo da maré · 25 a 28 de dezembro">
+<meta name="twitter:description" content="Quatro dias de piscinas naturais, Pipa e Areia Vermelha, com mapa e maré de cada dia.">
 <meta name="twitter:image" content="https://jordanlenon.github.io/roteiro-joao-pessoa/og.jpg">
 <meta name="twitter:image:alt" content="Vista aérea da Areia Vermelha com o título João Pessoa, no ritmo da maré">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -264,8 +264,8 @@ footer details{margin-top:8px}
 <header class="cover" id="cover">
   <div class="cover-in">
     <h1><span class="ln"><span>João Pessoa,</span></span><span class="ln"><span><em>no ritmo da maré</em></span></span></h1>
-    <p class="lead">Sete dias montados em torno da maré baixa: é ela que abre as piscinas naturais, a areia no meio do mar e o caminho até a Baía dos Golfinhos.</p>
-    <p class="when">25 a 31 de dezembro de 2026 · Paraíba e Rio Grande do Norte</p>
+    <p class="lead">Quatro dias montados em torno da maré baixa: é ela que abre as piscinas naturais, a areia no meio do mar e o caminho até a Baía dos Golfinhos.</p>
+    <p class="when">25 a 28 de dezembro de 2026 · Paraíba e Rio Grande do Norte</p>
     <div class="legend" id="legend"></div>
   </div>
   <svg class="wave" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C100 4 200 4 300 14S500 24 600 14 800 4 900 14s200 10 300 0V26H0Z"/></svg>
@@ -290,7 +290,7 @@ footer details{margin-top:8px}
 </main>
 
 <footer>
-  Horários de maré pela previsão de tablademareas.com e temperaturadomar.pt (aproximados, podem variar em cerca de 20 minutos). Distâncias e tempos de estrada são estimativas: confira no Waze na véspera. Atrações do Réveillon segundo o Jornal da Paraíba; podem mudar.
+  Horários de maré pela previsão de tablademareas.com e temperaturadomar.pt (aproximados, podem variar em cerca de 20 minutos). Distâncias e tempos de estrada são estimativas: confira no Waze na véspera.
   <details><summary>Créditos das fotos (Wikimedia Commons)</summary><ul id="credits"></ul></details>
 </footer>
 
@@ -298,14 +298,13 @@ footer details{margin-top:8px}
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const PHOTOS = {"areia_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Areia_Vermelha%2C_Cabedelo_%28PB%29.jpg/1280px-Areia_Vermelha%2C_Cabedelo_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Areia_Vermelha,_Cabedelo_(PB).jpg", "by": "MTur Destinos", "lic": "Public domain"}, "bessa_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Praia_do_Bessa_-_Jo%C3%A3o_Pessoa_%28PB%29.jpg/1280px-Praia_do_Bessa_-_Jo%C3%A3o_Pessoa_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Praia_do_Bessa_-_Jo%C3%A3o_Pessoa_(PB).jpg", "by": "MTur Destinos", "lic": "Public domain"}, "tambau_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Praia_de_Tamba%C3%BA%2C_Jo%C3%A3o_Pessoa_%28PB%29.jpg/1280px-Praia_de_Tamba%C3%BA%2C_Jo%C3%A3o_Pessoa_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Praia_de_Tamba%C3%BA,_Jo%C3%A3o_Pessoa_(PB).jpg", "by": "Rosanetur", "lic": "CC BY 2.0"}, "golfinhos_0": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Baia_dos_Golfinhos_-_Pipa.jpg/1280px-Baia_dos_Golfinhos_-_Pipa.jpg", "page": "https://commons.wikimedia.org/wiki/File:Baia_dos_Golfinhos_-_Pipa.jpg", "by": "Gustavo Mitilene Cordeiro", "lic": "CC BY-SA 4.0"}, "golfinhos_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Baia_dos_Golfinhos_-_Pipa_-_Rio_Grande_do_Norte_%2816363411160%29.jpg/1280px-Baia_dos_Golfinhos_-_Pipa_-_Rio_Grande_do_Norte_%2816363411160%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Baia_dos_Golfinhos_-_Pipa_-_Rio_Grande_do_Norte_(16363411160).jpg", "by": "Marinelson Almeida - Traveling through B", "lic": "CC BY 2.0"}, "picaozinho_0": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Piscinas_Naturais_de_Pic%C3%A3ozinho.jpg/1280px-Piscinas_Naturais_de_Pic%C3%A3ozinho.jpg", "page": "https://commons.wikimedia.org/wiki/File:Piscinas_Naturais_de_Pic%C3%A3ozinho.jpg", "by": "Bruno Chacon Pessoa", "lic": "CC BY-SA 4.0"}, "areia_2": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Areia_Vermelha_-_Cabedelo_%28PB%29.jpg/1280px-Areia_Vermelha_-_Cabedelo_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Areia_Vermelha_-_Cabedelo_(PB).jpg", "by": "MTur Destinos", "lic": "Public domain"}, "jacare_0": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Entardecer_na_praia_do_Jacar%C3%A9%2C_Cabedelo_%28PB%29.jpg/1280px-Entardecer_na_praia_do_Jacar%C3%A9%2C_Cabedelo_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Entardecer_na_praia_do_Jacar%C3%A9,_Cabedelo_(PB).jpg", "by": "Marcos Elias de Oliveira Júnior", "lic": "CC0"}, "fortaleza_2": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Forte_de_Santa_Catarina_do_Cabedelo_-_Cabedelo_-_20200306111026.jpg/1280px-Forte_de_Santa_Catarina_do_Cabedelo_-_Cabedelo_-_20200306111026.jpg", "page": "https://commons.wikimedia.org/wiki/File:Forte_de_Santa_Catarina_do_Cabedelo_-_Cabedelo_-_20200306111026.jpg", "by": "Rodrigo Pinheiro", "lic": "CC BY-SA 4.0"}, "mamanguape_0": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_Barra_do_Rio_Mamanguape_Eric_Bem_dos_Santos_%2802%29.jpg/1280px-%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_Barra_do_Rio_Mamanguape_Eric_Bem_dos_Santos_%2802%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_Barra_do_Rio_Mamanguape_Eric_Bem_dos_Santos_(02).jpg", "by": "Eric Bem dos Santos", "lic": "CC BY-SA 4.0"}, "peixeboi_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Manatee_with_calf.PD_-_colour_corrected.jpg/1280px-Manatee_with_calf.PD_-_colour_corrected.jpg", "page": "https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg", "by": "Galen Rathbun", "lic": "Public domain"}, "coqueirinho_1": {"src": "https://upload.wikimedia.org/wikipedia/commons/2/20/Praia_de_coqueirinho_na_costa_do_conde_na_Para%C3%ADba.png", "page": "https://commons.wikimedia.org/wiki/File:Praia_de_coqueirinho_na_costa_do_conde_na_Para%C3%ADba.png", "by": "Matheus Jampa da Silva", "lic": "CC BY-SA 4.0"}, "bica_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Parque_Arruda_C%C3%A2mara_-_Bica_-_panoramio_%282%29.jpg/1280px-Parque_Arruda_C%C3%A2mara_-_Bica_-_panoramio_%282%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Parque_Arruda_C%C3%A2mara_-_Bica_-_panoramio_(2).jpg", "by": "Zelma Brito", "lic": "CC BY-SA 3.0"}, "saofrancisco_2": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Centro_Cultural_S%C3%A3o_Francisco_Jo%C3%A3o_Pessoa.jpg/1280px-Centro_Cultural_S%C3%A3o_Francisco_Jo%C3%A3o_Pessoa.jpg", "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_S%C3%A3o_Francisco_Jo%C3%A3o_Pessoa.jpg", "by": "Rogerio121402", "lic": "CC BY-SA 4.0"}, "globo_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Hotel_Globo%2C_Jo%C3%A3o_Pessoa_%28PB%29.jpg/1280px-Hotel_Globo%2C_Jo%C3%A3o_Pessoa_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hotel_Globo,_Jo%C3%A3o_Pessoa_(PB).jpg", "by": "Marcos Elias de Oliveira Júnior", "lic": "CC0"}, "busto_2": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Busto_de_Tamandar%C3%A9_-_3.jpg/1280px-Busto_de_Tamandar%C3%A9_-_3.jpg", "page": "https://commons.wikimedia.org/wiki/File:Busto_de_Tamandar%C3%A9_-_3.jpg", "by": "Ajmcbarreto", "lic": "CC BY-SA 4.0"}};
+const PHOTOS = {"areia_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Areia_Vermelha%2C_Cabedelo_%28PB%29.jpg/1280px-Areia_Vermelha%2C_Cabedelo_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Areia_Vermelha,_Cabedelo_(PB).jpg", "by": "MTur Destinos", "lic": "Public domain"}, "bessa_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Praia_do_Bessa_-_Jo%C3%A3o_Pessoa_%28PB%29.jpg/1280px-Praia_do_Bessa_-_Jo%C3%A3o_Pessoa_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Praia_do_Bessa_-_Jo%C3%A3o_Pessoa_(PB).jpg", "by": "MTur Destinos", "lic": "Public domain"}, "tambau_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Praia_de_Tamba%C3%BA%2C_Jo%C3%A3o_Pessoa_%28PB%29.jpg/1280px-Praia_de_Tamba%C3%BA%2C_Jo%C3%A3o_Pessoa_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Praia_de_Tamba%C3%BA,_Jo%C3%A3o_Pessoa_(PB).jpg", "by": "Rosanetur", "lic": "CC BY 2.0"}, "golfinhos_0": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Baia_dos_Golfinhos_-_Pipa.jpg/1280px-Baia_dos_Golfinhos_-_Pipa.jpg", "page": "https://commons.wikimedia.org/wiki/File:Baia_dos_Golfinhos_-_Pipa.jpg", "by": "Gustavo Mitilene Cordeiro", "lic": "CC BY-SA 4.0"}, "golfinhos_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Baia_dos_Golfinhos_-_Pipa_-_Rio_Grande_do_Norte_%2816363411160%29.jpg/1280px-Baia_dos_Golfinhos_-_Pipa_-_Rio_Grande_do_Norte_%2816363411160%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Baia_dos_Golfinhos_-_Pipa_-_Rio_Grande_do_Norte_(16363411160).jpg", "by": "Marinelson Almeida - Traveling through B", "lic": "CC BY 2.0"}, "picaozinho_0": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Piscinas_Naturais_de_Pic%C3%A3ozinho.jpg/1280px-Piscinas_Naturais_de_Pic%C3%A3ozinho.jpg", "page": "https://commons.wikimedia.org/wiki/File:Piscinas_Naturais_de_Pic%C3%A3ozinho.jpg", "by": "Bruno Chacon Pessoa", "lic": "CC BY-SA 4.0"}, "areia_2": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Areia_Vermelha_-_Cabedelo_%28PB%29.jpg/1280px-Areia_Vermelha_-_Cabedelo_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Areia_Vermelha_-_Cabedelo_(PB).jpg", "by": "MTur Destinos", "lic": "Public domain"}, "jacare_0": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Entardecer_na_praia_do_Jacar%C3%A9%2C_Cabedelo_%28PB%29.jpg/1280px-Entardecer_na_praia_do_Jacar%C3%A9%2C_Cabedelo_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Entardecer_na_praia_do_Jacar%C3%A9,_Cabedelo_(PB).jpg", "by": "Marcos Elias de Oliveira Júnior", "lic": "CC0"}, "fortaleza_2": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Forte_de_Santa_Catarina_do_Cabedelo_-_Cabedelo_-_20200306111026.jpg/1280px-Forte_de_Santa_Catarina_do_Cabedelo_-_Cabedelo_-_20200306111026.jpg", "page": "https://commons.wikimedia.org/wiki/File:Forte_de_Santa_Catarina_do_Cabedelo_-_Cabedelo_-_20200306111026.jpg", "by": "Rodrigo Pinheiro", "lic": "CC BY-SA 4.0"}};
 
 const P = { // lugares
   bessa:{n:"Praia do Bessa",c:[-7.0767,-34.8297]},
   manaira:{n:"Praia de Manaíra",c:[-7.1043,-34.8293]},
   tambau:{n:"Praia e calçadão de Tambaú",c:[-7.1153,-34.8223]},
   feirinha:{n:"Feirinha de Tambaú",c:[-7.1116,-34.8232]},
-  busto:{n:"Busto de Tamandaré (Réveillon)",c:[-7.1192,-34.8236]},
   chapadao:{n:"Mirante do Chapadão",c:[-6.2392,-35.0376]},
   pipacentro:{n:"Praia do Centro, Pipa",c:[-6.2275,-35.0507]},
   golfinhos:{n:"Baía dos Golfinhos",c:[-6.2246,-35.0612]},
@@ -314,12 +313,6 @@ const P = { // lugares
   camboinha:{n:"Praia de Camboinha (embarque)",c:[-7.0068,-34.8260]},
   areia:{n:"Areia Vermelha",c:[-6.9973,-34.8156]},
   jacare:{n:"Praia do Jacaré",c:[-7.0572,-34.8528]},
-  mamanguape:{n:"Barra de Mamanguape",c:[-6.7790,-34.9177]},
-  coqueirinho:{n:"Praia de Coqueirinho",c:[-7.3298,-34.7954]},
-  tabatinga:{n:"Praia de Tabatinga",c:[-7.3148,-34.8020]},
-  bica:{n:"Bica (Parque Zoobotânico)",c:[-7.1110,-34.8739]},
-  saofrancisco:{n:"Centro Cultural São Francisco",c:[-7.1146,-34.8825]},
-  globo:{n:"Hotel Globo",c:[-7.1124,-34.8889]},
 };
 
 const DAYS = [
@@ -365,60 +358,17 @@ const DAYS = [
    {t:"16h30",p:"jacare",h:"Pôr do sol na Praia do Jacaré",d:"Um saxofonista toca o Bolero de Ravel enquanto o sol se põe sobre o rio Paraíba. No fim de ano o horário pode mudar.",key:true},
    {t:"18h30",h:"Jantar em Cabedelo",d:"Restaurantes à beira do rio, ali mesmo no Jacaré."},
   ],
-  tips:["Leve água e boné: a ilha não tem sombra natural.","Chegue ao Jacaré antes das 17h para pegar lugar com vista.","Fortaleza, Camboinha e Jacaré ficam todos em Cabedelo: o dia anda pouco de carro."],
+  tips:["Leve água e boné: a ilha não tem sombra natural.","Chegue ao Jacaré antes das 17h para pegar lugar com vista.","Fortaleza, Camboinha e Jacaré ficam todos em Cabedelo: o dia anda pouco de carro.","É o último dia de passeio: deixe as malas meio prontas de manhã, porque a volta é no dia 29."],
   photos:["areia_2","jacare_0","fortaleza_2"]},
-
- {id:"29",dow:"ter",label:"Peixe-boi",title:"Peixe-boi ou <em>falésias</em>",lead:"Plano A: barco pelo rio e pelo manguezal da Barra de Mamanguape, onde vive a maior população de peixe-boi-marinho do Nordeste. Plano B, se não houver passeio nesta data: as falésias do litoral sul.",
-  tags:[["kids","🧒 Bichos soltos"],["road","🚗 ~1h30 de estrada"]],tide:{t:"14:33",h:0.5,good:false,note:"Maré menos baixa: dia certo para rio e praia de falésia, não para piscina natural."},hero:"mamanguape_0",
-  plans:{
-   A:{label:"Plano A · Mamanguape",hero:"mamanguape_0",tags:[["kids","Bichos soltos"],["road","~1h30 de estrada"]],stops:[
-     {t:"7h30",h:"Saída de João Pessoa",d:"Rumo a Rio Tinto, a cidade mais perto da Barra de Mamanguape. O fim do caminho tem trecho de terra: dirija com calma."},
-     {t:"9h30",p:"mamanguape",h:"Barco pelo rio e manguezal",d:"Os peixes-bois vivem soltos; só dá para ver de barco. Muitos passeios incluem ainda os corais com tartarugas e um banho de rio. Reserve com uma operadora local. É ela que marca o horário, pela maré: ajuste a saída de casa a ele.",key:true},
-     {t:"13h",h:"Almoço local",d:"Peixe e frutos do mar nos restaurantes simples da vila."},
-     {t:"15h30",h:"Volta",d:"Para chegar antes de escurecer."},
-   ],tips:["A estrutura para turistas é simples: leve água, lanche e repelente.","Ver o peixe-boi depende da sorte e da maré. Mesmo sem ele, o manguezal e o rio valem o dia.","Se não houver passeio nesta data, siga o Plano B."],photos:["mamanguape_0","peixeboi_1"]},
-   B:{label:"Plano B · Litoral sul",hero:"coqueirinho_1",tags:[["road","~45 min de estrada"]],stops:[
-     {t:"8h30",h:"Saída para o Conde",d:"Município do litoral sul, cerca de 45 minutos pela PB-008."},
-     {t:"9h30",p:"coqueirinho",h:"Praia de Coqueirinho",d:"Falésias coloridas e mar para banho. As piscininhas entre as pedras só aparecem à tarde, com a maré mais baixa.",key:true},
-     {t:"13h",p:"tabatinga",h:"Tabatinga",d:"Mais sossegada e mal sinalizada, com poucos bares na areia. Bom lugar para o almoço."},
-     {t:"16h",h:"Volta",d:"Cerca de 45 minutos até João Pessoa."},
-   ],tips:["Acesso por estradas de terra curtas: carro comum passa sem problema no tempo seco."],photos:["coqueirinho_1"]}
-  }},
-
- {id:"30",dow:"qua",label:"Cidade",title:"Bicho de manhã, <em>pôr do sol</em> no centro",lead:"Um dia em terra firme: parque de manhã e centro histórico à tarde. O pôr do sol fecha o dia no alto do Varadouro, com bem menos gente que no Jacaré.",
-  tags:[["kids","🧒 Zoológico"],["","🏛️ História"]],tide:{t:"15:38",h:0.6,good:false,note:"Dia de cidade: a maré não interfere."},hero:"bica_1",
-  stops:[
-   {t:"8h30",p:"bica",h:"Bica (Parque Zoobotânico Arruda Câmara)",d:"Zoológico na mata urbana, com trilhas e playground. Cedo é mais fresco e os bichos estão mais ativos.",key:true},
-   {t:"12h",h:"Almoço",d:"No centro ou de volta à orla."},
-   {t:"14h30",p:"saofrancisco",h:"Centro Cultural São Francisco",d:"Igreja e convento barrocos, com azulejos portugueses e teto pintado."},
-   {t:"16h30",p:"globo",h:"Pôr do sol no Hotel Globo",d:"Casarão antigo no alto do Varadouro, bairro do centro histórico. Dali se vê o sol descer sobre o rio Sanhauá.",key:true},
-  ],
-  tips:["Confirme os horários de fim de ano da Bica, do São Francisco e do Hotel Globo.","Opção para dia de chuva: o Planetário do Espaço Cultural José Lins do Rego tem sessões sobre o Sistema Solar."],
-  photos:["bica_1","saofrancisco_2","globo_1"]},
-
- {id:"31",dow:"qui",label:"Réveillon",title:"A <em>virada</em>",lead:"Dia tranquilo para guardar energia. À noite tem show gratuito no Busto de Tamandaré, com Elba Ramalho no palco, e fogos à meia-noite.",
-  tags:[["","🎆 Fogos"]],tide:{t:"16:46",h:0.6,good:false,note:"Maré baixa só no fim da tarde. Vá à praia de manhã, com sol mais fraco, e descanse para a virada."},hero:"busto_2",
-  stops:[
-   {t:"8h",p:"tambau",h:"Praia tranquila",d:"Manhã leve na orla."},
-   {t:"13h",h:"Descanso",d:"Soneca para todos: a noite é longa."},
-   {t:"21h",p:"busto",h:"Réveillon no Busto de Tamandaré",d:"Shows de Elba Ramalho, Rafa & Pipo Marques, Mirandinha e a Orquestra Sanhauá de Frevos. A programação pode mudar.",key:true},
-   {t:"0h",h:"Fogos",d:"Com crianças, veja os fogos de um trecho da orla mais longe do palco, onde há menos gente. Outra opção é cear num hotel ou restaurante à beira-mar e ver de lá."},
-  ],
-  tips:["Abafador de ouvido para as crianças: os fogos são fortes.","Combine um ponto de encontro e coloque nas crianças pulseiras com telefone.","Se preferir a ceia, reserve com antecedência: a cidade lota."],
-  photos:["busto_2"]},
 ];
 
 const CHECK = [
  ["jantar25","Reservar jantar de Natal","dia 25"],
  ["pic","Reservar barco para o Picãozinho","dia 27, saída ~11h · pedir colete infantil"],
  ["areia","Reservar catamarã para a Areia Vermelha","dia 28, saída ~12h de Camboinha"],
- ["peixe","Reservar passeio do peixe-boi (ou optar pelo Plano B)","dia 29 · operadora local"],
- ["ceia","Reservar ceia ou lugar para a virada","dia 31"],
- ["horarios","Confirmar horários de fim de ano","Bica, São Francisco, Hotel Globo, Fortaleza"],
+ ["horarios","Confirmar horário de fim de ano da Fortaleza","dia 28 · Cabedelo"],
  ["sapatilha","Sapatilhas de neoprene e máscaras de mergulho","para todos"],
  ["sol","Protetor solar, repelente, boné e guarda-sol","para todos os dias"],
- ["abafador","Abafador de ouvido para os fogos",""],
- ["pulseira","Pulseiras com telefone para as crianças",""],
 ];
 
 /* ---------- util ---------- */
@@ -486,7 +436,7 @@ const tabs=$("#dayTabs");
 tabs.innerHTML=`<button class="day-btn general" role="tab" data-id="geral" aria-selected="false"><b>${ico("list")}</b><small>Visão geral</small></button>
 <div class="day-btn travel" aria-hidden="true"><b>24</b><small>qui · chegada</small></div>`+
 DAYS.map(d=>`<button class="day-btn" role="tab" data-id="${d.id}" aria-selected="false"><b>${d.id}</b><small><span class="dot"></span>${d.dow} · ${d.label}</small></button>`).join("")+
-`<div class="day-btn travel" aria-hidden="true"><b>01</b><small>sex · volta</small></div>`;
+`<div class="day-btn travel" aria-hidden="true"><b>29</b><small>ter · volta</small></div>`;
 tabs.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b)go(b.dataset.id,true)});
 
 function stopsHTML(stops){
@@ -520,7 +470,7 @@ function renderDay(d,plan){
   drawDay(stops);
 }
 function renderOverview(){
-  $("#content").innerHTML=`<article class="card"><div class="dayhead"><h2>Sete dias, <em>uma maré por vez</em></h2>
+  $("#content").innerHTML=`<article class="card"><div class="dayhead"><h2>Quatro dias, <em>uma maré por vez</em></h2>
    <p>Os passeios de barco ao mar ficaram nos dias em que a maré baixa cai perto do meio-dia. Toque num dia para ver os detalhes.</p></div>
    <div class="overview">${DAYS.map(d=>`<button class="ov-row" type="button" data-go="${d.id}"><div class="d">${d.id}<small>${d.dow}</small></div>
      <div><h3>${d.title.replace(/<[^>]+>/g,"")}</h3><p>${esc(d.lead.split(". ")[0].replace(/\.$/,""))}.</p></div><span class="lt">${ico("wave")}maré ${d.tide.t.replace(":","h")}</span></button>`).join("")}</div></article>`;
