@@ -224,7 +224,7 @@ footer details{margin-top:8px}
 <header class="cover" id="cover">
   <div class="cover-in">
     <h1>João Pessoa,<br><em>no ritmo da maré</em></h1>
-    <p>Sete dias pensados em volta da maré baixa: é ela que abre as piscinas naturais, a areia no meio do mar e o caminho até a Baía dos Golfinhos.</p>
+    <p>Sete dias montados em torno da maré baixa: é ela que abre as piscinas naturais, a areia no meio do mar e o caminho até a Baía dos Golfinhos.</p>
     <p class="when">25 a 31 de dezembro de 2026 · Paraíba e Rio Grande do Norte</p>
     <div class="legend" id="legend"></div>
   </div>
@@ -249,7 +249,7 @@ footer details{margin-top:8px}
 </main>
 
 <footer>
-  Horários de maré pela previsão de tablademareas.com e temperaturadomar.pt (aproximados, variam cerca de 20 minutos). Distâncias e tempos de estrada são estimativas: confira no Waze na véspera. Atrações do Réveillon conforme o Jornal da Paraíba, sujeitas a mudança.
+  Horários de maré pela previsão de tablademareas.com e temperaturadomar.pt (aproximados, podem variar em cerca de 20 minutos). Distâncias e tempos de estrada são estimativas: confira no Waze na véspera. Atrações do Réveillon segundo o Jornal da Paraíba; podem mudar.
   <details><summary>Créditos das fotos (Wikimedia Commons)</summary><ul id="credits"></ul></details>
 </footer>
 
@@ -282,88 +282,88 @@ const P = { // lugares
 };
 
 const DAYS = [
- {id:"25",dow:"sex",label:"Natal",title:"Dia de <em>areia</em>",lead:"Depois da ceia, um dia leve de praia perto de casa, sem hora marcada. Amanhã a saída é cedo.",
+ {id:"25",dow:"sex",label:"Natal",title:"Dia de <em>areia</em>",lead:"Depois da ceia, um dia leve de praia perto do hotel, sem compromisso. Amanhã a saída é cedo.",
   tags:[["kids","🧒 Mar calmo"]],tide:{t:"11:15",h:0.2,good:true},hero:"bessa_1",
   stops:[
-   {t:"9h",p:"bessa",h:"Praia do Bessa ou Manaíra",d:"Mar mais calmo da orla urbana. Com a maré baixa por volta das 11h, formam-se piscininhas rasas na beira.",key:true},
-   {t:"15h",p:"tambau",h:"Calçadão de Tambaú",d:"Caminhada, água de coco e o fim de tarde na orla."},
+   {t:"9h",p:"bessa",h:"Praia do Bessa ou Manaíra",d:"Mar mais calmo da orla urbana. Com a maré baixa por volta das 11h, aparecem piscininhas na beira.",key:true},
+   {t:"15h",p:"tambau",h:"Calçadão de Tambaú",d:"Caminhada no fim de tarde, com água de coco."},
    {t:"19h",h:"Jantar de Natal",d:"Reserve antes: muita coisa fecha ou fica lotada no dia 25. Durma cedo, porque a saída para Pipa é às 6h30."},
   ],
   tips:["Opção de descanso total: o clube de praia Lovina, em Ponta de Campina (Cabedelo), tem área infantil e piscina para crianças.","Leve guarda-sol: na maré baixa a faixa de areia cresce e a sombra das barracas fica longe da água."],
   photos:["bessa_1","tambau_1"]},
 
- {id:"26",dow:"sáb",label:"Pipa",title:"Bate-volta a <em>Pipa</em>",lead:"Falésias, golfinhos e a vila mais animada do litoral potiguar. A maré baixa por volta do meio-dia abre o caminho a pé até a Baía dos Golfinhos.",
+ {id:"26",dow:"sáb",label:"Pipa",title:"Bate-volta a <em>Pipa</em>",lead:"Falésias, golfinhos e uma vila que lota no fim de ano. A maré baixa por volta do meio-dia abre o caminho a pé até a Baía dos Golfinhos.",
   tags:[["road","🚗 ~2h30 cada trecho"],["","🐬 Golfinhos"]],tide:{t:"12:04",h:0.2,good:true,where:"previsão de João Pessoa, confirme em Pipa"},hero:"golfinhos_0",
   stops:[
    {t:"6h30",h:"Saída de João Pessoa",d:"Pela BR-101 até Goianinha e depois pela RN-003. Café da manhã na estrada ou em Pipa."},
-   {t:"9h",p:"chapadao",h:"Mirante do Chapadão",d:"Vista de cima das falésias e do mar. Fica bem cheio no fim da tarde, de manhã é tranquilo."},
+   {t:"9h",p:"chapadao",h:"Mirante do Chapadão",d:"Vista de cima das falésias e do mar. De manhã é tranquilo; no fim da tarde, lota."},
    {t:"10h",p:"pipacentro",h:"Praia do Centro",d:"Ponto de partida da caminhada pela areia. Também é daqui que saem os barcos para ver os golfinhos."},
-   {t:"10h30",p:"golfinhos",h:"Baía dos Golfinhos",d:"Só se chega a pé na maré baixa (~12h). Os golfinhos costumam aparecer bem perto da beira. Comece a voltar antes das 13h, quando a maré começa a subir.",key:true},
-   {t:"13h30",h:"Almoço na vila",d:"A rua principal concentra os restaurantes."},
-   {t:"15h30",h:"Volta para João Pessoa",d:"Para chegar antes de escurecer."},
+   {t:"10h30",p:"golfinhos",h:"Baía dos Golfinhos",d:"Saia da Praia do Centro por volta das 10h30: a pé, só se passa perto da maré baixa (~12h). Os golfinhos costumam aparecer bem perto da beira. Comece a voltar até as 12h30, porque depois do meio-dia a maré já sobe.",key:true},
+   {t:"13h",h:"Almoço na vila",d:"Os restaurantes ficam quase todos na rua principal."},
+   {t:"14h30",h:"Volta para João Pessoa",d:"São cerca de 2h30 de estrada: saindo nesse horário, dá para chegar antes de escurecer."},
   ],
-  tips:["Sábado depois do Natal a vila lota e estacionar é difícil: chegar cedo resolve.","Se a caminhada ficar pesada para o menor, o barco da Praia do Centro mostra os golfinhos sem esforço.","Dormir uma noite em Pipa evita 5 horas de estrada no mesmo dia, mas deixa o Picãozinho do dia 27 apertado."],
+  tips:["No sábado depois do Natal, a vila lota e estacionar é difícil: chegar cedo resolve.","Se a caminhada ficar pesada para o menor, o barco da Praia do Centro mostra os golfinhos sem esforço.","Dormir uma noite em Pipa evita 5 horas de estrada no mesmo dia, mas deixa o Picãozinho do dia 27 apertado."],
   photos:["golfinhos_0","golfinhos_1"]},
 
- {id:"27",dow:"dom",label:"Picãozinho",title:"Piscinas do <em>Picãozinho</em>",lead:"Recifes a cerca de 1,5 km da orla de Tambaú. Na maré baixa, a água fica rasa e transparente, cheia de peixinhos.",
+ {id:"27",dow:"dom",label:"Picãozinho",title:"Piscinas do <em>Picãozinho</em>",lead:"Recifes a cerca de 1,5 km da orla de Tambaú. Na maré baixa a água fica rasinha e transparente, cheia de peixinhos.",
   tags:[["kids","🧒 Peixinhos"],["","⛵ Barco"]],tide:{t:"12:52",h:0.3,good:true},hero:"picaozinho_0",
   stops:[
    {t:"11h",p:"picaozinho",h:"Barco para o Picãozinho",d:"Saída da orla de Tambaú, cerca de 2 horas antes da maré mais baixa (~12h50). A agência confirma o horário na véspera.",key:true},
    {t:"15h",h:"Piscina do hotel",d:"Descanso depois do sol do meio-dia."},
    {t:"18h",p:"feirinha",h:"Feirinha de Tambaú",d:"Artesanato, tapioca e lembrancinhas, a poucos passos da orla."},
   ],
-  tips:["Sapatilha de neoprene para todos: tem coral e pedra.","Peça colete infantil na reserva.","Não pise nos corais nem alimente os peixes.","Máscara de mergulho simples já transforma o passeio para as crianças."],
+  tips:["Sapatilha de neoprene para todos: tem coral e pedra.","Peça colete infantil na reserva.","Não pise nos corais nem alimente os peixes.","Com uma máscara de mergulho simples, as crianças veem muito mais peixe."],
   photos:["picaozinho_0"]},
 
- {id:"28",dow:"seg",label:"Areia Vermelha",title:"Uma ilha que <em>só existe</em> na maré baixa",lead:"A Areia Vermelha é um banco de areia que surge no meio do mar e some quando a maré sobe. O dia fecha com o pôr do sol no rio, na Praia do Jacaré.",
+ {id:"28",dow:"seg",label:"Areia Vermelha",title:"Uma ilha que <em>só existe</em> na maré baixa",lead:"Barco até um banco de areia no meio do mar e, no fim da tarde, o pôr do sol no rio, na Praia do Jacaré.",
   tags:[["","⛵ Catamarã"],["","🌅 Pôr do sol"]],tide:{t:"13:40",h:0.3,good:true},hero:"areia_2",
   stops:[
    {t:"9h30",p:"fortaleza",h:"Fortaleza de Santa Catarina",d:"Forte colonial com muralhas de pedra, em Cabedelo. Passeio curto de manhã, antes do sol forte. Confira o horário de fim de ano."},
    {t:"12h",p:"camboinha",h:"Embarque em Camboinha",d:"Catamarãs e lanchas saem da Praia de Camboinha."},
    {t:"12h30",p:"areia",h:"Areia Vermelha",d:"Maré mais baixa por volta das 13h40. Barracas na própria ilha servem bebida e petisco.",key:true},
-   {t:"16h30",p:"jacare",h:"Pôr do sol na Praia do Jacaré",d:"O sol se põe sobre o rio Paraíba, com o saxofonista tocando o Bolero de Ravel. Pode haver ajuste no fim de ano.",key:true},
+   {t:"16h30",p:"jacare",h:"Pôr do sol na Praia do Jacaré",d:"Um saxofonista toca o Bolero de Ravel enquanto o sol se põe sobre o rio Paraíba. No fim de ano o horário pode mudar.",key:true},
    {t:"18h30",h:"Jantar em Cabedelo",d:"Restaurantes à beira do rio, ali mesmo no Jacaré."},
   ],
   tips:["Leve água e boné: a ilha não tem sombra natural.","Chegue ao Jacaré antes das 17h para pegar lugar com vista.","Fortaleza, Camboinha e Jacaré ficam todos em Cabedelo: o dia anda pouco de carro."],
   photos:["areia_2","jacare_0","fortaleza_2"]},
 
- {id:"29",dow:"ter",label:"Peixe-boi",title:"O dia do <em>peixe-boi</em>",lead:"Plano A: barco pelo rio e pelo manguezal da Barra de Mamanguape, onde vive a maior concentração de peixe-boi-marinho do Nordeste. Plano B: as falésias do litoral sul.",
-  tags:[["kids","🧒 Bichos soltos"],["road","🚗 ~1h30 (confirmar)"]],tide:{t:"14:33",h:0.5,good:false,note:"Maré menos baixa: dia certo para rio e praia de falésia, não para piscina natural."},hero:"mamanguape_0",
+ {id:"29",dow:"ter",label:"Peixe-boi",title:"Peixe-boi ou <em>falésias</em>",lead:"Plano A: barco pelo rio e pelo manguezal da Barra de Mamanguape, onde vive a maior população de peixe-boi-marinho do Nordeste. Plano B, se não houver passeio nesta data: as falésias do litoral sul.",
+  tags:[["kids","🧒 Bichos soltos"],["road","🚗 ~1h30 de estrada"]],tide:{t:"14:33",h:0.5,good:false,note:"Maré menos baixa: dia certo para rio e praia de falésia, não para piscina natural."},hero:"mamanguape_0",
   plans:{
-   A:{label:"Plano A · Mamanguape",hero:"mamanguape_0",stops:[
-     {t:"7h30",h:"Saída de João Pessoa",d:"Rumo a Rio Tinto. O fim do caminho tem trecho de terra: dirija com calma."},
-     {t:"9h30",p:"mamanguape",h:"Barco pelo rio e manguezal",d:"Os peixes-bois vivem soltos e só se veem de barco. O passeio costuma incluir os corais com tartarugas e banho no rio. Reserve com uma operadora local, que define o horário pela maré.",key:true},
-     {t:"13h",h:"Almoço local",d:"Peixe e frutos do mar nas casas da vila."},
+   A:{label:"Plano A · Mamanguape",hero:"mamanguape_0",tags:[["kids","Bichos soltos"],["road","~1h30 de estrada"]],stops:[
+     {t:"7h30",h:"Saída de João Pessoa",d:"Rumo a Rio Tinto, a cidade mais perto da Barra de Mamanguape. O fim do caminho tem trecho de terra: dirija com calma."},
+     {t:"9h30",p:"mamanguape",h:"Barco pelo rio e manguezal",d:"Os peixes-bois vivem soltos; só dá para ver de barco. Muitos passeios incluem ainda os corais com tartarugas e um banho de rio. Reserve com uma operadora local. É ela que marca o horário, pela maré: ajuste a saída de casa a ele.",key:true},
+     {t:"13h",h:"Almoço local",d:"Peixe e frutos do mar nos restaurantes simples da vila."},
      {t:"15h30",h:"Volta",d:"Para chegar antes de escurecer."},
-   ],tips:["A estrutura para turistas é simples: leve água, lanche e repelente.","Ver o peixe-boi depende da sorte e da maré. Mesmo sem ele, o manguezal e o rio valem o dia.","Ainda é preciso confirmar se há passeio nesta data."],photos:["mamanguape_0","peixeboi_1"]},
-   B:{label:"Plano B · Litoral sul",hero:"coqueirinho_1",stops:[
-     {t:"8h30",h:"Saída para o Conde",d:"Cerca de 45 minutos pela PB-008."},
-     {t:"9h30",p:"coqueirinho",h:"Praia de Coqueirinho",d:"Falésias coloridas e piscininhas entre as pedras.",key:true},
-     {t:"13h",p:"tabatinga",h:"Tabatinga",d:"Praia mais tranquila e pouco sinalizada, com bares discretos na areia. Bom lugar para o almoço."},
-     {t:"16h",h:"Volta",d:""},
+   ],tips:["A estrutura para turistas é simples: leve água, lanche e repelente.","Ver o peixe-boi depende da sorte e da maré. Mesmo sem ele, o manguezal e o rio valem o dia.","Se não houver passeio nesta data, siga o Plano B."],photos:["mamanguape_0","peixeboi_1"]},
+   B:{label:"Plano B · Litoral sul",hero:"coqueirinho_1",tags:[["road","~45 min de estrada"]],stops:[
+     {t:"8h30",h:"Saída para o Conde",d:"Município do litoral sul, cerca de 45 minutos pela PB-008."},
+     {t:"9h30",p:"coqueirinho",h:"Praia de Coqueirinho",d:"Falésias coloridas e mar para banho. As piscininhas entre as pedras só aparecem à tarde, com a maré mais baixa.",key:true},
+     {t:"13h",p:"tabatinga",h:"Tabatinga",d:"Mais sossegada e mal sinalizada, com poucos bares na areia. Bom lugar para o almoço."},
+     {t:"16h",h:"Volta",d:"Cerca de 45 minutos até João Pessoa."},
    ],tips:["Acesso por estradas de terra curtas: carro comum passa sem problema no tempo seco."],photos:["coqueirinho_1"]}
   }},
 
- {id:"30",dow:"qua",label:"Cidade",title:"Bichos, barroco e o <em>pôr do sol</em> do centro",lead:"Um dia em terra firme: parque de manhã, centro histórico à tarde e o pôr do sol mais bonito e menos turístico da cidade.",
+ {id:"30",dow:"qua",label:"Cidade",title:"Bicho de manhã, <em>pôr do sol</em> no centro",lead:"Um dia em terra firme: parque de manhã e centro histórico à tarde. O pôr do sol fecha o dia no alto do Varadouro, com bem menos gente que no Jacaré.",
   tags:[["kids","🧒 Zoológico"],["","🏛️ História"]],tide:{t:"15:38",h:0.6,good:false,note:"Dia de cidade: a maré não interfere."},hero:"bica_1",
   stops:[
    {t:"8h30",p:"bica",h:"Bica (Parque Zoobotânico Arruda Câmara)",d:"Zoológico na mata urbana, com trilhas e playground. Cedo é mais fresco e os bichos estão mais ativos.",key:true},
-   {t:"12h",h:"Almoço",d:""},
-   {t:"14h30",p:"saofrancisco",h:"Centro Cultural São Francisco",d:"Igreja e convento barrocos com azulejos portugueses e teto pintado. Costuma surpreender quem não espera muito do centro."},
-   {t:"16h30",p:"globo",h:"Pôr do sol no Hotel Globo",d:"Casarão antigo no alto do Varadouro, com o sol se pondo sobre o rio Sanhauá.",key:true},
+   {t:"12h",h:"Almoço",d:"No centro ou de volta à orla."},
+   {t:"14h30",p:"saofrancisco",h:"Centro Cultural São Francisco",d:"Igreja e convento barrocos, com azulejos portugueses e teto pintado."},
+   {t:"16h30",p:"globo",h:"Pôr do sol no Hotel Globo",d:"Casarão antigo no alto do Varadouro, bairro do centro histórico. Dali se vê o sol descer sobre o rio Sanhauá.",key:true},
   ],
-  tips:["Confirme o horário de fim de ano da Bica, do São Francisco e do Hotel Globo.","Opção para dia de chuva: o Planetário do Espaço Cultural José Lins do Rego tem sessões sobre o Sistema Solar."],
+  tips:["Confirme os horários de fim de ano da Bica, do São Francisco e do Hotel Globo.","Opção para dia de chuva: o Planetário do Espaço Cultural José Lins do Rego tem sessões sobre o Sistema Solar."],
   photos:["bica_1","saofrancisco_2","globo_1"]},
 
- {id:"31",dow:"qui",label:"Réveillon",title:"A <em>virada</em>",lead:"Dia tranquilo para guardar energia. À noite, show gratuito no Busto de Tamandaré, com Elba Ramalho como atração principal, e fogos à meia-noite.",
-  tags:[["","🎆 Fogos"]],tide:{t:"16:46",h:0.6,good:false,note:"Maré baixa no fim da tarde: praia boa de manhã cedo."},hero:"busto_2",
+ {id:"31",dow:"qui",label:"Réveillon",title:"A <em>virada</em>",lead:"Dia tranquilo para guardar energia. À noite tem show gratuito no Busto de Tamandaré, com Elba Ramalho no palco, e fogos à meia-noite.",
+  tags:[["","🎆 Fogos"]],tide:{t:"16:46",h:0.6,good:false,note:"Maré baixa só no fim da tarde. Vá à praia de manhã, com sol mais fraco, e descanse para a virada."},hero:"busto_2",
   stops:[
    {t:"8h",p:"tambau",h:"Praia tranquila",d:"Manhã leve na orla."},
    {t:"13h",h:"Descanso",d:"Soneca para todos: a noite é longa."},
-   {t:"21h",p:"busto",h:"Réveillon no Busto de Tamandaré",d:"Shows de Elba Ramalho, Rafa & Pipo Marques, Mirandinha e Orquestra Sanhauá de Frevos. A programação pode mudar.",key:true},
-   {t:"0h",h:"Fogos",d:"Para ver longe da multidão, a orla mais afastada ou uma ceia em hotel ou restaurante na beira-mar funcionam melhor com crianças."},
+   {t:"21h",p:"busto",h:"Réveillon no Busto de Tamandaré",d:"Shows de Elba Ramalho, Rafa & Pipo Marques, Mirandinha e a Orquestra Sanhauá de Frevos. A programação pode mudar.",key:true},
+   {t:"0h",h:"Fogos",d:"Com crianças, veja os fogos de um trecho da orla mais longe do palco, onde há menos gente. Outra opção é cear num hotel ou restaurante à beira-mar e ver de lá."},
   ],
-  tips:["Abafador de ouvido para as crianças: os fogos são fortes.","Combine um ponto de encontro e coloque uma pulseira com telefone no pulso das crianças.","Reserve a ceia com antecedência: a cidade espera ocupação total."],
+  tips:["Abafador de ouvido para as crianças: os fogos são fortes.","Combine um ponto de encontro e coloque nas crianças pulseiras com telefone.","Se preferir a ceia, reserve com antecedência: a cidade lota."],
   photos:["busto_2"]},
 ];
 
@@ -371,10 +371,11 @@ const CHECK = [
  ["jantar25","Reservar jantar de Natal","dia 25"],
  ["pic","Reservar barco para o Picãozinho","dia 27, saída ~11h · pedir colete infantil"],
  ["areia","Reservar catamarã para a Areia Vermelha","dia 28, saída ~12h de Camboinha"],
- ["peixe","Reservar passeio do peixe-boi (ou decidir o Plano B)","dia 29 · operadora local"],
+ ["peixe","Reservar passeio do peixe-boi (ou optar pelo Plano B)","dia 29 · operadora local"],
  ["ceia","Reservar ceia ou lugar para a virada","dia 31"],
  ["horarios","Confirmar horários de fim de ano","Bica, São Francisco, Hotel Globo, Fortaleza"],
- ["sapatilha","Sapatilhas de neoprene e máscara de mergulho","para todos"],
+ ["sapatilha","Sapatilhas de neoprene e máscaras de mergulho","para todos"],
+ ["sol","Protetor solar, repelente, boné e guarda-sol","para todos os dias"],
  ["abafador","Abafador de ouvido para os fogos",""],
  ["pulseira","Pulseiras com telefone para as crianças",""],
 ];
@@ -459,15 +460,15 @@ function photosHTML(list){
 function renderDay(d,plan){
   const pl=d.plans?d.plans[plan||localStorage.getItem("plan29")||"A"]:null;
   const key=pl?(plan||localStorage.getItem("plan29")||"A"):null;
-  const stops=pl?pl.stops:d.stops, tips=pl?pl.tips:d.tips, photos=pl?pl.photos:d.photos, hero=pl?pl.hero:d.hero;
+  const stops=pl?pl.stops:d.stops, tags=(pl&&pl.tags)||d.tags, tips=pl?pl.tips:d.tips, photos=pl?pl.photos:d.photos, hero=pl?pl.hero:d.hero;
   const td=d.tide;
   $("#content").innerHTML=`<article class="card">
    <figure class="hero" style="background-image:url('${img(hero)}')" role="img" aria-label="${esc(d.label)}"><figcaption>${credit(hero)}</figcaption></figure>
    <div class="dayhead">
      <h2>${d.title}</h2><p class="date">${DOW[d.dow]||d.dow}, ${d.id} de dezembro${d.label==="Natal"||d.label==="Réveillon"?" · "+d.label:""}</p><p>${esc(d.lead)}</p>
-     <div class="tags">${d.tags.map(([c,t])=>`<span class="tag ${c}">${ICON[c]?ico(c):""}${t.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,"")}</span>`).join("")}</div></div>
+     <div class="tags">${tags.map(([c,t])=>`<span class="tag ${c}">${ICON[c]?ico(c):""}${t.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,"")}</span>`).join("")}</div></div>
    ${d.plans?`<div class="plans" role="group" aria-label="Escolha o plano">${Object.entries(d.plans).map(([k,v])=>`<button type="button" data-plan="${k}" aria-pressed="${k===key}">${v.label}</button>`).join("")}</div>`:""}
-   <div class="tide${td.good?"":" weak"}"><div class="tide-top"><strong>${ico("wave")}Maré baixa às ${td.t.replace(":","h")}</strong><span>${td.h.toFixed(1).replace(".",",")} m${td.where?" · "+td.where:""}</span></div>
+   <div class="tide${td.good?"":" weak"}"><div class="tide-top"><strong>${ico("wave")}Maré baixa às ${td.t.replace(":","h")}</strong><span>altura ${td.h.toFixed(1).replace(".",",")} m${td.where?" · "+td.where:""}</span></div>
      ${tideSVG(td)}<p class="note">${td.note||"Curva ilustrativa. A faixa amarela marca a melhor hora para estar na água."}</p></div>
    ${stopsHTML(stops)}
    <div class="tips"><h4>Dicas</h4><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
@@ -478,9 +479,9 @@ function renderDay(d,plan){
 }
 function renderOverview(){
   $("#content").innerHTML=`<article class="card"><div class="dayhead"><h2>Sete dias, <em>uma maré por vez</em></h2>
-   <p>Os passeios de barco ficaram nos dias em que a maré baixa cai no fim da manhã. Toque num dia para ver os detalhes.</p></div>
+   <p>Os passeios de barco ao mar ficaram nos dias em que a maré baixa cai perto do meio-dia. Toque num dia para ver os detalhes.</p></div>
    <div class="overview">${DAYS.map(d=>`<button class="ov-row" type="button" data-go="${d.id}"><div class="d">${d.id}<small>${d.dow}</small></div>
-     <div><h3>${d.title.replace(/<[^>]+>/g,"")}</h3><p>${esc(d.lead.split(". ")[0].replace(/\.$/,""))}.</p></div><span class="lt">${ico("wave")}${d.tide.t.replace(":","h")}</span></button>`).join("")}</div></article>`;
+     <div><h3>${d.title.replace(/<[^>]+>/g,"")}</h3><p>${esc(d.lead.split(". ")[0].replace(/\.$/,""))}.</p></div><span class="lt">${ico("wave")}maré ${d.tide.t.replace(":","h")}</span></button>`).join("")}</div></article>`;
   drawAll();
 }
 function go(id,scroll){
