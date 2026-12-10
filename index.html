@@ -75,6 +75,7 @@ a{color:var(--reef-2);text-underline-offset:.18em}
 
 /* layout */
 .wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px;display:grid;gap:22px}
+#content{touch-action:pan-y pinch-zoom}
 @media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 430px;align-items:start}.mapcol{position:sticky;top:84px}}
 .card{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
 
@@ -554,6 +555,21 @@ $("#content").addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");if(g)go(g.dataset.go,true);
 });
 $("#mapAll").onclick=drawAll;
+
+/* deslizar para os lados no conteúdo troca de dia (esquerda = próximo) */
+const ORDER=["geral",...DAYS.map(d=>d.id)];
+let sw=null;
+$("#content").addEventListener("touchstart",e=>{
+  const t=e.touches[0];
+  // ignora mais de um dedo e as bordas da tela (gesto de voltar do navegador)
+  sw=e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24?{x:t.clientX,y:t.clientY,at:Date.now()}:null;
+},{passive:true});
+$("#content").addEventListener("touchend",e=>{
+  if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,ms=Date.now()-sw.at;sw=null;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5||ms>700)return;
+  const i=ORDER.indexOf(current)+(dx<0?1:-1);
+  if(i>=0&&i<ORDER.length)go(ORDER[i],true);
+},{passive:true});
 const lb=$("#lb");lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
 
 /* checklist */
