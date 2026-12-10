@@ -359,13 +359,13 @@ function drawDay(stops){
   stops.forEach(s=>{if(!s.p)return;const p=P[s.p];n++;pts.push(p.c);
     L.marker(p.c,{icon:icon(n,s.key?"key":""),title:p.n}).bindPopup(popup(p)).addTo(layer);});
   if(pts.length>1)L.polyline(pts,{color:"#14525d",weight:2.5,dashArray:"5 7",opacity:.7}).addTo(layer);
-  if(pts.length)map.flyToBounds(L.latLngBounds(pts).pad(pts.length>1?.35:2),{duration:.8,maxZoom:14});
+  map.invalidateSize();if(pts.length)map.flyToBounds(L.latLngBounds(pts).pad(pts.length>1?.35:2),{duration:.8,maxZoom:14});
 }
 function drawAll(){
   layer.clearLayers();const pts=[];
   DAYS.forEach(d=>{const st=d.plans?d.plans.A.stops:d.stops;st.forEach(s=>{if(!s.p)return;const p=P[s.p];pts.push(p.c);
     L.marker(p.c,{icon:icon(d.id,"key"),title:p.n}).bindPopup(`<small>Dia ${d.id}</small>`+popup(p)).addTo(layer);});});
-  map.flyToBounds(L.latLngBounds(pts).pad(.1),{duration:.8});
+  map.invalidateSize();map.fitBounds(L.latLngBounds(pts).pad(.08));
   $("#mapTitle").textContent="Todos os lugares";
 }
 
@@ -410,7 +410,7 @@ function renderOverview(){
   $("#content").innerHTML=`<article class="card"><div class="dayhead"><div class="kicker">Visão geral</div><h2>Sete dias, <em>uma maré por vez</em></h2>
    <p>Os passeios de barco ficaram nos dias em que a maré baixa cai no fim da manhã. Toque num dia para ver os detalhes.</p></div>
    <div class="overview">${DAYS.map(d=>`<button class="ov-row" type="button" data-go="${d.id}"><div class="d">${d.id}<small>${d.dow}</small></div>
-     <div><h3>${d.title.replace(/<[^>]+>/g,"")}</h3><p>${esc(d.lead.split(". ")[0])}.</p></div><span class="lt">🌊 ${d.tide.t.replace(":","h")}</span></button>`).join("")}</div></article>`;
+     <div><h3>${d.title.replace(/<[^>]+>/g,"")}</h3><p>${esc(d.lead.split(". ")[0].replace(/\.$/,""))}.</p></div><span class="lt">🌊 ${d.tide.t.replace(":","h")}</span></button>`).join("")}</div></article>`;
   drawAll();
 }
 function go(id,scroll){
@@ -444,6 +444,7 @@ $("#credits").innerHTML=Object.entries(PHOTOS).map(([k,p])=>`<li><a href="${p.pa
 const today=new Date(),dd=String(today.getDate()).padStart(2,"0");
 const start=location.hash.slice(1)||(today.getMonth()===11&&DAYS.some(d=>d.id===dd)?dd:"geral");
 go(DAYS.some(d=>d.id===start)?start:"geral");
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="geral"||DAYS.some(d=>d.id===h))go(h,true)});
 </script>
 </body>
 </html>
