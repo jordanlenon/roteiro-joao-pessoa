@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>João Pessoa · 25 a 31 de dezembro</title>
+<meta name="theme-color" content="#0d3b44">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --reef:#0d3b44; --reef-2:#14525d; --lagoon:#1f8a8a; --lagoon-soft:#d5ece8;
+  --sand:#f6efe3; --sand-2:#ece2d0; --ink:#1d2a2e; --muted:#5d6b6e;
+  --clay:#c4553a; --sun:#f2b441; --line:#d9cdb8; --white:#fffdf8;
+  --r:14px; --shadow:0 1px 2px rgba(13,59,68,.08),0 8px 24px rgba(13,59,68,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--reef-2)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.serif{font-family:Fraunces,Georgia,serif}
+
+/* capa */
+.cover{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:var(--white);background:var(--reef) center/cover no-repeat;isolation:isolate}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,59,68,.25) 10%,rgba(13,59,68,.92));z-index:-1}
+.cover-in{padding:28px 22px 34px;max-width:1180px;margin:0 auto;width:100%}
+.kicker{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;opacity:.9}
+.cover h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(44px,9vw,96px);line-height:.95;margin:.15em 0 .2em;letter-spacing:-.02em}
+.cover h1 em{font-style:italic;color:var(--sun)}
+.cover p{max-width:560px;margin:0;font-size:17px;opacity:.95}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,253,248,.14);padding:5px 10px;border-radius:99px;backdrop-filter:blur(4px)}
+
+/* faixa de datas */
+.days{position:sticky;top:0;z-index:1000;background:rgba(246,239,227,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.days-in{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:1180px;margin:0 auto;scrollbar-width:none}
+.days-in::-webkit-scrollbar{display:none}
+.day-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--white);border-radius:12px;padding:6px 12px 7px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;min-width:74px}
+.day-btn b{display:block;font-family:Fraunces,serif;font-size:22px;font-weight:600;line-height:1.05}
+.day-btn small{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.day-btn[aria-selected=true]{background:var(--reef);border-color:var(--reef);color:var(--white)}
+.day-btn[aria-selected=true] small{color:#bfe0dc}
+.day-btn.travel{background:transparent;border-style:dashed;cursor:default;opacity:.6}
+.day-btn .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lagoon);margin-right:4px;vertical-align:1px}
+.day-btn[aria-selected=true] .dot{background:var(--sun)}
+.day-btn.general:not([aria-selected=true]){background:var(--sand-2)}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px;display:grid;gap:22px}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 430px;align-items:start}.mapcol{position:sticky;top:84px}}
+.card{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+
+/* dia */
+.hero{margin:0;position:relative;aspect-ratio:16/8;background:var(--reef-2) center/cover no-repeat}
+.hero figcaption{position:absolute;right:8px;bottom:6px;font-size:10.5px;color:#fff;opacity:.85;text-shadow:0 1px 2px #000}
+.hero figcaption a{color:#fff}
+.dayhead{padding:20px 22px 6px}
+.dayhead .kicker{color:var(--clay)}
+.dayhead h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:.2em 0 .25em;letter-spacing:-.01em}
+.dayhead h2 em{color:var(--lagoon)}
+.dayhead p{margin:0;color:var(--muted);font-size:16.5px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--lagoon-soft);color:var(--reef)}
+.tag.road{background:#f7dcc9;color:#7a2f1c}
+.tag.kids{background:#fbe8b8;color:#6b4a00}
+
+/* maré: elemento assinatura */
+.tide{margin:18px 22px 4px;padding:14px 16px 10px;border-radius:12px;background:linear-gradient(180deg,#e7f3f0,#f4f9f7);border:1px solid #cfe5df}
+.tide-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tide-top strong{font-family:Fraunces,serif;font-size:20px;font-weight:600;color:var(--reef)}
+.tide-top span{font-size:13px;color:var(--muted)}
+.tide svg{display:block;width:100%;height:auto;margin-top:6px}
+.tide .note{font-size:12px;color:var(--muted);margin:2px 0 0}
+.tide.weak{background:#f5f1ea;border-color:var(--line)}
+
+/* plano A/B */
+.plans{display:flex;gap:6px;margin:16px 22px 0;padding:4px;background:var(--sand);border-radius:12px;width:max-content;max-width:calc(100% - 44px)}
+.plans button{border:0;background:transparent;font:inherit;font-weight:600;font-size:14px;padding:7px 14px;border-radius:9px;cursor:pointer;color:var(--muted)}
+.plans button[aria-pressed=true]{background:var(--white);color:var(--reef);box-shadow:var(--shadow)}
+
+/* linha do tempo */
+.timeline{list-style:none;margin:18px 0 0;padding:0 22px}
+.stop{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:0 0 18px;position:relative}
+.stop::before{content:"";position:absolute;left:73px;top:10px;bottom:0;border-left:2px dotted var(--line)}
+.stop:last-child::before{display:none}
+.time{font-weight:700;font-size:14px;color:var(--reef);padding-top:1px;text-align:right}
+.what{padding-left:18px;position:relative}
+.what::before{content:"";position:absolute;left:-3px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--white);border:3px solid var(--lagoon)}
+.stop.key .what::before{background:var(--sun);border-color:var(--clay)}
+.what h3{margin:0;font-size:17px;font-weight:700}
+.what p{margin:3px 0 0;color:var(--muted);font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:var(--white);color:var(--reef);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--lagoon);background:#f2faf8}
+.btn.go{background:var(--reef);color:#fff;border-color:var(--reef)}
+.btn.go:hover{background:var(--reef-2)}
+
+/* dicas */
+.tips{margin:4px 22px 0;padding:16px 18px;border-radius:12px;background:#fff7e6;border:1px solid #f2dfb4}
+.tips h4,.gallery h4{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a5a00}
+.tips ul{margin:0;padding-left:18px}
+.tips li{margin:4px 0}
+.gallery{padding:18px 22px 22px}
+.gallery h4{color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.strip button{padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;background:var(--sand-2)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.strip button:hover img{transform:scale(1.04)}
+
+/* mapa */
+#map .leaflet-tile-pane{filter:saturate(.75) sepia(.12)}
+#map{height:340px;border-radius:var(--r);box-shadow:var(--shadow);z-index:1}
+@media(min-width:980px){#map{height:calc(100vh - 380px);min-height:360px}}
+.maphead{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.maphead h3{margin:0;font-family:Fraunces,serif;font-weight:600;font-size:19px}
+.pin{width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--reef);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);display:grid;place-items:center}
+.pin span{transform:rotate(45deg);color:#fff;font:700 12px Figtree,sans-serif}
+.pin.key{background:var(--clay)}
+.pin.other{background:#9aa7a8;width:18px;height:18px}
+.pin.other span{display:none}
+
+/* checklist */
+.check{margin-top:18px;padding:18px 18px 12px}
+.check h3{margin:0 0 4px;font-family:Fraunces,serif;font-weight:600;font-size:21px}
+.check .sub{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.check label{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--sand-2);cursor:pointer;font-size:15px}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--lagoon)}
+.check label small{display:block;color:var(--muted);font-size:12.5px}
+.check label:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.progress{height:6px;background:var(--sand-2);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.progress i{display:block;height:100%;background:var(--lagoon);width:0;transition:width .3s}
+
+/* visão geral */
+.overview{padding:20px 22px 24px}
+.ov-row{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--sand-2);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font:inherit;color:inherit}
+.ov-row:hover h3{color:var(--lagoon)}
+.ov-row .d{font-family:Fraunces,serif;font-size:26px;font-weight:600;color:var(--reef);line-height:1}
+.ov-row .d small{display:block;font:500 12px Figtree,sans-serif;color:var(--muted)}
+.ov-row h3{margin:0;font-size:16.5px}
+.ov-row p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.ov-row .lt{font-size:12.5px;font-weight:600;color:var(--reef);background:var(--lagoon-soft);padding:4px 9px;border-radius:99px;white-space:nowrap}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw)}
+dialog::backdrop{background:rgba(10,30,35,.86)}
+dialog img{max-width:100%;max-height:82vh;display:block;border-radius:10px}
+dialog p{color:#e8efee;font-size:13px;margin:8px 2px}
+dialog p a{color:#fff}
+dialog button{position:absolute;top:8px;right:8px;border:0;background:rgba(0,0,0,.5);color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+footer details{margin-top:8px}
+.leaflet-popup-content{font:14px/1.4 Figtree,sans-serif}
+.leaflet-popup-content b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<header class="cover" id="cover">
+  <div class="cover-in">
+    <div class="kicker">Paraíba e Rio Grande do Norte · 25 a 31 de dezembro de 2026</div>
+    <h1>João Pessoa,<br><em>no ritmo da maré</em></h1>
+    <p>Sete dias pensados em volta da maré baixa: é ela que abre as piscinas naturais, a areia no meio do mar e o caminho até a Baía dos Golfinhos.</p>
+    <div class="legend">
+      <span>🌊 Maré baixa do dia</span><span>🚗 Dia de estrada</span><span>🧒 Bom para as crianças</span>
+    </div>
+  </div>
+</header>
+
+<nav class="days" aria-label="Dias da viagem">
+  <div class="days-in" role="tablist" id="dayTabs"></div>
+</nav>
+
+<main class="wrap">
+  <section id="content" aria-live="polite"></section>
+  <aside class="mapcol">
+    <div class="maphead"><h3 id="mapTitle">Mapa do dia</h3><button class="btn" id="mapAll" type="button">Ver tudo</button></div>
+    <div id="map" role="region" aria-label="Mapa"></div>
+    <div class="card check" id="checklist">
+      <h3>Antes de ir</h3>
+      <p class="sub">Fica salvo neste aparelho.</p>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+      <div id="checkItems"></div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  Horários de maré pela previsão de tablademareas.com e temperaturadomar.pt (aproximados, variam cerca de 20 minutos). Distâncias e tempos de estrada são estimativas: confira no Waze na véspera. Atrações do Réveillon conforme o Jornal da Paraíba, sujeitas a mudança.
+  <details><summary>Créditos das fotos (Wikimedia Commons)</summary><ul id="credits"></ul></details>
+</footer>
+
+<dialog id="lb"><button type="button" aria-label="Fechar" onclick="lb.close()">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const PHOTOS = {"areia_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Areia_Vermelha%2C_Cabedelo_%28PB%29.jpg/1280px-Areia_Vermelha%2C_Cabedelo_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Areia_Vermelha,_Cabedelo_(PB).jpg", "by": "MTur Destinos", "lic": "Public domain"}, "bessa_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Praia_do_Bessa_-_Jo%C3%A3o_Pessoa_%28PB%29.jpg/1280px-Praia_do_Bessa_-_Jo%C3%A3o_Pessoa_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Praia_do_Bessa_-_Jo%C3%A3o_Pessoa_(PB).jpg", "by": "MTur Destinos", "lic": "Public domain"}, "tambau_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Praia_de_Tamba%C3%BA%2C_Jo%C3%A3o_Pessoa_%28PB%29.jpg/1280px-Praia_de_Tamba%C3%BA%2C_Jo%C3%A3o_Pessoa_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Praia_de_Tamba%C3%BA,_Jo%C3%A3o_Pessoa_(PB).jpg", "by": "Rosanetur", "lic": "CC BY 2.0"}, "golfinhos_0": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Baia_dos_Golfinhos_-_Pipa.jpg/1280px-Baia_dos_Golfinhos_-_Pipa.jpg", "page": "https://commons.wikimedia.org/wiki/File:Baia_dos_Golfinhos_-_Pipa.jpg", "by": "Gustavo Mitilene Cordeiro", "lic": "CC BY-SA 4.0"}, "golfinhos_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Baia_dos_Golfinhos_-_Pipa_-_Rio_Grande_do_Norte_%2816363411160%29.jpg/1280px-Baia_dos_Golfinhos_-_Pipa_-_Rio_Grande_do_Norte_%2816363411160%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Baia_dos_Golfinhos_-_Pipa_-_Rio_Grande_do_Norte_(16363411160).jpg", "by": "Marinelson Almeida - Traveling through B", "lic": "CC BY 2.0"}, "picaozinho_0": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Piscinas_Naturais_de_Pic%C3%A3ozinho.jpg/1280px-Piscinas_Naturais_de_Pic%C3%A3ozinho.jpg", "page": "https://commons.wikimedia.org/wiki/File:Piscinas_Naturais_de_Pic%C3%A3ozinho.jpg", "by": "Bruno Chacon Pessoa", "lic": "CC BY-SA 4.0"}, "areia_2": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Areia_Vermelha_-_Cabedelo_%28PB%29.jpg/1280px-Areia_Vermelha_-_Cabedelo_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Areia_Vermelha_-_Cabedelo_(PB).jpg", "by": "MTur Destinos", "lic": "Public domain"}, "jacare_0": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Entardecer_na_praia_do_Jacar%C3%A9%2C_Cabedelo_%28PB%29.jpg/1280px-Entardecer_na_praia_do_Jacar%C3%A9%2C_Cabedelo_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Entardecer_na_praia_do_Jacar%C3%A9,_Cabedelo_(PB).jpg", "by": "Marcos Elias de Oliveira Júnior", "lic": "CC0"}, "fortaleza_2": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Forte_de_Santa_Catarina_do_Cabedelo_-_Cabedelo_-_20200306111026.jpg/1280px-Forte_de_Santa_Catarina_do_Cabedelo_-_Cabedelo_-_20200306111026.jpg", "page": "https://commons.wikimedia.org/wiki/File:Forte_de_Santa_Catarina_do_Cabedelo_-_Cabedelo_-_20200306111026.jpg", "by": "Rodrigo Pinheiro", "lic": "CC BY-SA 4.0"}, "mamanguape_0": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_Barra_do_Rio_Mamanguape_Eric_Bem_dos_Santos_%2802%29.jpg/1280px-%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_Barra_do_Rio_Mamanguape_Eric_Bem_dos_Santos_%2802%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_Barra_do_Rio_Mamanguape_Eric_Bem_dos_Santos_(02).jpg", "by": "Eric Bem dos Santos", "lic": "CC BY-SA 4.0"}, "peixeboi_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Manatee_with_calf.PD_-_colour_corrected.jpg/1280px-Manatee_with_calf.PD_-_colour_corrected.jpg", "page": "https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg", "by": "Galen Rathbun", "lic": "Public domain"}, "coqueirinho_1": {"src": "https://upload.wikimedia.org/wikipedia/commons/2/20/Praia_de_coqueirinho_na_costa_do_conde_na_Para%C3%ADba.png", "page": "https://commons.wikimedia.org/wiki/File:Praia_de_coqueirinho_na_costa_do_conde_na_Para%C3%ADba.png", "by": "Matheus Jampa da Silva", "lic": "CC BY-SA 4.0"}, "bica_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Parque_Arruda_C%C3%A2mara_-_Bica_-_panoramio_%282%29.jpg/1280px-Parque_Arruda_C%C3%A2mara_-_Bica_-_panoramio_%282%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Parque_Arruda_C%C3%A2mara_-_Bica_-_panoramio_(2).jpg", "by": "Zelma Brito", "lic": "CC BY-SA 3.0"}, "saofrancisco_2": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Centro_Cultural_S%C3%A3o_Francisco_Jo%C3%A3o_Pessoa.jpg/1280px-Centro_Cultural_S%C3%A3o_Francisco_Jo%C3%A3o_Pessoa.jpg", "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_S%C3%A3o_Francisco_Jo%C3%A3o_Pessoa.jpg", "by": "Rogerio121402", "lic": "CC BY-SA 4.0"}, "globo_1": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Hotel_Globo%2C_Jo%C3%A3o_Pessoa_%28PB%29.jpg/1280px-Hotel_Globo%2C_Jo%C3%A3o_Pessoa_%28PB%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hotel_Globo,_Jo%C3%A3o_Pessoa_(PB).jpg", "by": "Marcos Elias de Oliveira Júnior", "lic": "CC0"}, "busto_2": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Busto_de_Tamandar%C3%A9_-_3.jpg/1280px-Busto_de_Tamandar%C3%A9_-_3.jpg", "page": "https://commons.wikimedia.org/wiki/File:Busto_de_Tamandar%C3%A9_-_3.jpg", "by": "Ajmcbarreto", "lic": "CC BY-SA 4.0"}};
+
+const P = { // lugares
+  bessa:{n:"Praia do Bessa",c:[-7.0767,-34.8297]},
+  manaira:{n:"Praia de Manaíra",c:[-7.1043,-34.8293]},
+  tambau:{n:"Praia e calçadão de Tambaú",c:[-7.1153,-34.8223]},
+  feirinha:{n:"Feirinha de Tambaú",c:[-7.1116,-34.8232]},
+  busto:{n:"Busto de Tamandaré (Réveillon)",c:[-7.1192,-34.8236]},
+  chapadao:{n:"Mirante do Chapadão",c:[-6.2392,-35.0376]},
+  pipacentro:{n:"Praia do Centro, Pipa",c:[-6.2275,-35.0507]},
+  golfinhos:{n:"Baía dos Golfinhos",c:[-6.2246,-35.0612]},
+  picaozinho:{n:"Piscinas do Picãozinho",c:[-7.1313,-34.7966]},
+  fortaleza:{n:"Fortaleza de Santa Catarina",c:[-6.9690,-34.8397]},
+  camboinha:{n:"Praia de Camboinha (embarque)",c:[-7.0068,-34.8260]},
+  areia:{n:"Areia Vermelha",c:[-6.9973,-34.8156]},
+  jacare:{n:"Praia do Jacaré",c:[-7.0572,-34.8528]},
+  mamanguape:{n:"Barra de Mamanguape",c:[-6.7790,-34.9177]},
+  coqueirinho:{n:"Praia de Coqueirinho",c:[-7.3298,-34.7954]},
+  tabatinga:{n:"Praia de Tabatinga",c:[-7.3148,-34.8020]},
+  bica:{n:"Bica (Parque Zoobotânico)",c:[-7.1110,-34.8739]},
+  saofrancisco:{n:"Centro Cultural São Francisco",c:[-7.1146,-34.8825]},
+  globo:{n:"Hotel Globo",c:[-7.1124,-34.8889]},
+};
+
+const DAYS = [
+ {id:"25",dow:"sex",label:"Natal",title:"Dia de <em>areia</em>",lead:"Depois da ceia, um dia leve de praia perto de casa, sem hora marcada. Amanhã a saída é cedo.",
+  tags:[["kids","🧒 Mar calmo"]],tide:{t:"11:15",h:0.2,good:true},hero:"bessa_1",
+  stops:[
+   {t:"9h",p:"bessa",h:"Praia do Bessa ou Manaíra",d:"Mar mais calmo da orla urbana. Com a maré baixa por volta das 11h, formam-se piscininhas rasas na beira.",key:true},
+   {t:"15h",p:"tambau",h:"Calçadão de Tambaú",d:"Caminhada, água de coco e o fim de tarde na orla."},
+   {t:"19h",h:"Jantar de Natal",d:"Reserve antes: muita coisa fecha ou fica lotada no dia 25. Durma cedo, porque a saída para Pipa é às 6h30."},
+  ],
+  tips:["Opção de descanso total: o clube de praia Lovina, em Ponta de Campina (Cabedelo), tem área infantil e piscina para crianças.","Leve guarda-sol: na maré baixa a faixa de areia cresce e a sombra das barracas fica longe da água."],
+  photos:["bessa_1","tambau_1"]},
+
+ {id:"26",dow:"sáb",label:"Pipa",title:"Bate-volta a <em>Pipa</em>",lead:"Falésias, golfinhos e a vila mais animada do litoral potiguar. A maré baixa por volta do meio-dia abre o caminho a pé até a Baía dos Golfinhos.",
+  tags:[["road","🚗 ~2h30 cada trecho"],["","🐬 Golfinhos"]],tide:{t:"12:04",h:0.2,good:true,where:"previsão de João Pessoa, confirme em Pipa"},hero:"golfinhos_0",
+  stops:[
+   {t:"6h30",h:"Saída de João Pessoa",d:"Pela BR-101 até Goianinha e depois pela RN-003. Café da manhã na estrada ou em Pipa."},
+   {t:"9h",p:"chapadao",h:"Mirante do Chapadão",d:"Vista de cima das falésias e do mar. Fica bem cheio no fim da tarde, de manhã é tranquilo."},
+   {t:"10h",p:"pipacentro",h:"Praia do Centro",d:"Ponto de partida da caminhada pela areia. Também é daqui que saem os barcos para ver os golfinhos."},
+   {t:"10h30",p:"golfinhos",h:"Baía dos Golfinhos",d:"Só se chega a pé na maré baixa (~12h). Os golfinhos costumam aparecer bem perto da beira. Comece a voltar antes das 13h, quando a maré começa a subir.",key:true},
+   {t:"13h30",h:"Almoço na vila",d:"A rua principal concentra os restaurantes."},
+   {t:"15h30",h:"Volta para João Pessoa",d:"Para chegar antes de escurecer."},
+  ],
+  tips:["Sábado depois do Natal a vila lota e estacionar é difícil: chegar cedo resolve.","Se a caminhada ficar pesada para o menor, o barco da Praia do Centro mostra os golfinhos sem esforço.","Dormir uma noite em Pipa evita 5 horas de estrada no mesmo dia, mas deixa o Picãozinho do dia 27 apertado."],
+  photos:["golfinhos_0","golfinhos_1"]},
+
+ {id:"27",dow:"dom",label:"Picãozinho",title:"Piscinas do <em>Picãozinho</em>",lead:"Recifes a cerca de 1,5 km da orla de Tambaú. Na maré baixa, a água fica rasa e transparente, cheia de peixinhos.",
+  tags:[["kids","🧒 Peixinhos"],["","⛵ Barco"]],tide:{t:"12:52",h:0.3,good:true},hero:"picaozinho_0",
+  stops:[
+   {t:"11h",p:"picaozinho",h:"Barco para o Picãozinho",d:"Saída da orla de Tambaú, cerca de 2 horas antes da maré mais baixa (~12h50). A agência confirma o horário na véspera.",key:true},
+   {t:"15h",h:"Piscina do hotel",d:"Descanso depois do sol do meio-dia."},
+   {t:"18h",p:"feirinha",h:"Feirinha de Tambaú",d:"Artesanato, tapioca e lembrancinhas, a poucos passos da orla."},
+  ],
+  tips:["Sapatilha de neoprene para todos: tem coral e pedra.","Peça colete infantil na reserva.","Não pise nos corais nem alimente os peixes.","Máscara de mergulho simples já transforma o passeio para as crianças."],
+  photos:["picaozinho_0"]},
+
+ {id:"28",dow:"seg",label:"Areia Vermelha",title:"Uma ilha que <em>só existe</em> na maré baixa",lead:"A Areia Vermelha é um banco de areia que surge no meio do mar e some quando a maré sobe. O dia fecha com o pôr do sol no rio, na Praia do Jacaré.",
+  tags:[["","⛵ Catamarã"],["","🌅 Pôr do sol"]],tide:{t:"13:40",h:0.3,good:true},hero:"areia_2",
+  stops:[
+   {t:"9h30",p:"fortaleza",h:"Fortaleza de Santa Catarina",d:"Forte colonial com muralhas de pedra, em Cabedelo. Passeio curto de manhã, antes do sol forte. Confira o horário de fim de ano."},
+   {t:"12h",p:"camboinha",h:"Embarque em Camboinha",d:"Catamarãs e lanchas saem da Praia de Camboinha."},
+   {t:"12h30",p:"areia",h:"Areia Vermelha",d:"Maré mais baixa por volta das 13h40. Barracas na própria ilha servem bebida e petisco.",key:true},
+   {t:"16h30",p:"jacare",h:"Pôr do sol na Praia do Jacaré",d:"O sol se põe sobre o rio Paraíba, com o saxofonista tocando o Bolero de Ravel. Pode haver ajuste no fim de ano.",key:true},
+   {t:"18h30",h:"Jantar em Cabedelo",d:"Restaurantes à beira do rio, ali mesmo no Jacaré."},
+  ],
+  tips:["Leve água e boné: a ilha não tem sombra natural.","Chegue ao Jacaré antes das 17h para pegar lugar com vista.","Fortaleza, Camboinha e Jacaré ficam todos em Cabedelo: o dia anda pouco de carro."],
+  photos:["areia_2","jacare_0","fortaleza_2"]},
+
+ {id:"29",dow:"ter",label:"Peixe-boi",title:"O dia do <em>peixe-boi</em>",lead:"Plano A: barco pelo rio e pelo manguezal da Barra de Mamanguape, onde vive a maior concentração de peixe-boi-marinho do Nordeste. Plano B: as falésias do litoral sul.",
+  tags:[["kids","🧒 Bichos soltos"],["road","🚗 ~1h30 (confirmar)"]],tide:{t:"14:33",h:0.5,good:false,note:"Maré menos baixa: dia certo para rio e praia de falésia, não para piscina natural."},hero:"mamanguape_0",
+  plans:{
+   A:{label:"Plano A · Mamanguape",hero:"mamanguape_0",stops:[
+     {t:"7h30",h:"Saída de João Pessoa",d:"Rumo a Rio Tinto. O fim do caminho tem trecho de terra: dirija com calma."},
+     {t:"9h30",p:"mamanguape",h:"Barco pelo rio e manguezal",d:"Os peixes-bois vivem soltos e só se veem de barco. O passeio costuma incluir os corais com tartarugas e banho no rio. Reserve com uma operadora local, que define o horário pela maré.",key:true},
+     {t:"13h",h:"Almoço local",d:"Peixe e frutos do mar nas casas da vila."},
+     {t:"15h30",h:"Volta",d:"Para chegar antes de escurecer."},
+   ],tips:["A estrutura para turistas é simples: leve água, lanche e repelente.","Ver o peixe-boi depende da sorte e da maré. Mesmo sem ele, o manguezal e o rio valem o dia.","Ainda é preciso confirmar se há passeio nesta data."],photos:["mamanguape_0","peixeboi_1"]},
+   B:{label:"Plano B · Litoral sul",hero:"coqueirinho_1",stops:[
+     {t:"8h30",h:"Saída para o Conde",d:"Cerca de 45 minutos pela PB-008."},
+     {t:"9h30",p:"coqueirinho",h:"Praia de Coqueirinho",d:"Falésias coloridas e piscininhas entre as pedras.",key:true},
+     {t:"13h",p:"tabatinga",h:"Tabatinga",d:"Praia mais tranquila e pouco sinalizada, com bares discretos na areia. Bom lugar para o almoço."},
+     {t:"16h",h:"Volta",d:""},
+   ],tips:["Acesso por estradas de terra curtas: carro comum passa sem problema no tempo seco."],photos:["coqueirinho_1"]}
+  }},
+
+ {id:"30",dow:"qua",label:"Cidade",title:"Bichos, barroco e o <em>pôr do sol</em> do centro",lead:"Um dia em terra firme: parque de manhã, centro histórico à tarde e o pôr do sol mais bonito e menos turístico da cidade.",
+  tags:[["kids","🧒 Zoológico"],["","🏛️ História"]],tide:{t:"15:38",h:0.6,good:false,note:"Dia de cidade: a maré não interfere."},hero:"bica_1",
+  stops:[
+   {t:"8h30",p:"bica",h:"Bica (Parque Zoobotânico Arruda Câmara)",d:"Zoológico na mata urbana, com trilhas e playground. Cedo é mais fresco e os bichos estão mais ativos.",key:true},
+   {t:"12h",h:"Almoço",d:""},
+   {t:"14h30",p:"saofrancisco",h:"Centro Cultural São Francisco",d:"Igreja e convento barrocos com azulejos portugueses e teto pintado. Costuma surpreender quem não espera muito do centro."},
+   {t:"16h30",p:"globo",h:"Pôr do sol no Hotel Globo",d:"Casarão antigo no alto do Varadouro, com o sol se pondo sobre o rio Sanhauá.",key:true},
+  ],
+  tips:["Confirme o horário de fim de ano da Bica, do São Francisco e do Hotel Globo.","Opção para dia de chuva: o Planetário do Espaço Cultural José Lins do Rego tem sessões sobre o Sistema Solar."],
+  photos:["bica_1","saofrancisco_2","globo_1"]},
+
+ {id:"31",dow:"qui",label:"Réveillon",title:"A <em>virada</em>",lead:"Dia tranquilo para guardar energia. À noite, show gratuito no Busto de Tamandaré, com Elba Ramalho como atração principal, e fogos à meia-noite.",
+  tags:[["","🎆 Fogos"]],tide:{t:"16:46",h:0.6,good:false,note:"Maré baixa no fim da tarde: praia boa de manhã cedo."},hero:"busto_2",
+  stops:[
+   {t:"8h",p:"tambau",h:"Praia tranquila",d:"Manhã leve na orla."},
+   {t:"13h",h:"Descanso",d:"Soneca para todos: a noite é longa."},
+   {t:"21h",p:"busto",h:"Réveillon no Busto de Tamandaré",d:"Shows de Elba Ramalho, Rafa & Pipo Marques, Mirandinha e Orquestra Sanhauá de Frevos. A programação pode mudar.",key:true},
+   {t:"0h",h:"Fogos",d:"Para ver longe da multidão, a orla mais afastada ou uma ceia em hotel ou restaurante na beira-mar funcionam melhor com crianças."},
+  ],
+  tips:["Abafador de ouvido para as crianças: os fogos são fortes.","Combine um ponto de encontro e coloque uma pulseira com telefone no pulso das crianças.","Reserve a ceia com antecedência: a cidade espera ocupação total."],
+  photos:["busto_2"]},
+];
+
+const CHECK = [
+ ["jantar25","Reservar jantar de Natal","dia 25"],
+ ["pic","Reservar barco para o Picãozinho","dia 27, saída ~11h · pedir colete infantil"],
+ ["areia","Reservar catamarã para a Areia Vermelha","dia 28, saída ~12h de Camboinha"],
+ ["peixe","Reservar passeio do peixe-boi (ou decidir o Plano B)","dia 29 · operadora local"],
+ ["ceia","Reservar ceia ou lugar para a virada","dia 31"],
+ ["horarios","Confirmar horários de fim de ano","Bica, São Francisco, Hotel Globo, Fortaleza"],
+ ["sapatilha","Sapatilhas de neoprene e máscara de mergulho","para todos"],
+ ["abafador","Abafador de ouvido para os fogos",""],
+ ["pulseira","Pulseiras com telefone para as crianças",""],
+];
+
+/* ---------- util ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const img = (k,w=1280) => PHOTOS[k] ? `img/${k}${w<1000?"_s":""}.jpg` : "";
+const gmaps = c => `https://www.google.com/maps/search/?api=1&query=${c[0]},${c[1]}`;
+const waze = c => `https://waze.com/ul?ll=${c[0]},${c[1]}&navigate=yes`;
+const credit = k => { const p=PHOTOS[k]; return p?`Foto: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.by||"Wikimedia Commons")}</a> · ${esc(p.lic)}`:""; };
+
+/* curva de maré (ilustrativa: semidiurna, período 12h25) */
+function tideSVG(td){
+  const [hh,mm]=td.t.split(":").map(Number), low=hh+mm/60, P=12.42, lowH=td.h, highH=2.2;
+  const x0=5,x1=19,W=600,H=120,pad=20;
+  const X=t=>pad+(t-x0)/(x1-x0)*(W-2*pad), Y=h=>H-18-(h/2.4)*(H-34);
+  const f=t=>lowH+(highH-lowH)*(1-Math.cos(2*Math.PI*(t-low)/P))/2;
+  let d="";for(let t=x0;t<=x1+.001;t+=.1){d+=(d?"L":"M")+X(t).toFixed(1)+","+Y(f(t)).toFixed(1)}
+  const area=d+`L${X(x1)},${H-18}L${X(x0)},${H-18}Z`;
+  const w0=Math.max(x0,low-2),w1=Math.min(x1,low+1.5);
+  let ticks="";for(let t=6;t<=18;t+=3)ticks+=`<text x="${X(t)}" y="${H-3}" text-anchor="middle" font-size="11" fill="#5d6b6e">${t}h</text>`;
+  const lx=X(Math.min(Math.max(low,x0),x1)), ly=Y(lowH);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva de maré ilustrativa, maré baixa às ${td.t}">
+   <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a8a" stop-opacity=".45"/><stop offset="1" stop-color="#1f8a8a" stop-opacity=".05"/></linearGradient></defs>
+   ${td.good&&low<x1?`<rect x="${X(w0)}" y="6" width="${X(w1)-X(w0)}" height="${H-24}" rx="6" fill="#f2b441" opacity=".22"/><text x="${(X(w0)+X(w1))/2}" y="19" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">melhor janela</text>`:""}
+   <path d="${area}" fill="url(#g)"/><path d="${d}" fill="none" stroke="#14525d" stroke-width="2.2"/>
+   ${low<=x1?`<circle cx="${lx}" cy="${ly}" r="5.5" fill="#c4553a" stroke="#fff" stroke-width="2"/>`:""}
+   ${ticks}</svg>`;
+}
+
+/* ---------- mapa ---------- */
+const map = L.map("map",{scrollWheelZoom:false,zoomControl:true}).setView([-7.05,-34.86],10);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Mapa &copy; Esri, HERE, Garmin, OpenStreetMap'}).addTo(map);
+const layer = L.layerGroup().addTo(map);
+const icon=(n,cls)=>L.divIcon({className:"",html:`<div class="pin ${cls}"><span>${n}</span></div>`,iconSize:[28,28],iconAnchor:[14,28],popupAnchor:[0,-26]});
+function popup(p){return `<b>${esc(p.n)}</b><a href="${gmaps(p.c)}" target="_blank" rel="noopener">Google Maps</a> · <a href="${waze(p.c)}" target="_blank" rel="noopener">Waze</a>`}
+function drawDay(stops){
+  layer.clearLayers();
+  const pts=[];let n=0;
+  stops.forEach(s=>{if(!s.p)return;const p=P[s.p];n++;pts.push(p.c);
+    L.marker(p.c,{icon:icon(n,s.key?"key":""),title:p.n}).bindPopup(popup(p)).addTo(layer);});
+  if(pts.length>1)L.polyline(pts,{color:"#14525d",weight:2.5,dashArray:"5 7",opacity:.7}).addTo(layer);
+  if(pts.length)map.flyToBounds(L.latLngBounds(pts).pad(pts.length>1?.35:2),{duration:.8,maxZoom:14});
+}
+function drawAll(){
+  layer.clearLayers();const pts=[];
+  DAYS.forEach(d=>{const st=d.plans?d.plans.A.stops:d.stops;st.forEach(s=>{if(!s.p)return;const p=P[s.p];pts.push(p.c);
+    L.marker(p.c,{icon:icon(d.id,"key"),title:p.n}).bindPopup(`<small>Dia ${d.id}</small>`+popup(p)).addTo(layer);});});
+  map.flyToBounds(L.latLngBounds(pts).pad(.1),{duration:.8});
+  $("#mapTitle").textContent="Todos os lugares";
+}
+
+/* ---------- render ---------- */
+const tabs=$("#dayTabs");
+tabs.innerHTML=`<button class="day-btn general" role="tab" data-id="geral" aria-selected="false"><b>☰</b><small>Visão geral</small></button>
+<div class="day-btn travel" aria-hidden="true"><b>24</b><small>qui · chegada</small></div>`+
+DAYS.map(d=>`<button class="day-btn" role="tab" data-id="${d.id}" aria-selected="false"><b>${d.id}</b><small><span class="dot"></span>${d.dow} · ${d.label}</small></button>`).join("")+
+`<div class="day-btn travel" aria-hidden="true"><b>01</b><small>sex · volta</small></div>`;
+tabs.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b)go(b.dataset.id,true)});
+
+function stopsHTML(stops){
+  return `<ol class="timeline">`+stops.map(s=>{const p=s.p&&P[s.p];
+   return `<li class="stop${s.key?" key":""}"><div class="time">${s.t}</div><div class="what"><h3>${esc(s.h)}</h3>${s.d?`<p>${esc(s.d)}</p>`:""}
+   ${p?`<div class="acts"><a class="btn go" href="${waze(p.c)}" target="_blank" rel="noopener">Ir com Waze</a><a class="btn" href="${gmaps(p.c)}" target="_blank" rel="noopener">Google Maps</a><button class="btn" type="button" data-fly="${s.p}">Ver no mapa</button></div>`:""}
+   </div></li>`}).join("")+`</ol>`;
+}
+function photosHTML(list){
+  return `<div class="gallery"><h4>Fotos</h4><div class="strip">`+list.map(k=>`<button type="button" data-photo="${k}" aria-label="Ampliar foto"><img loading="lazy" src="${img(k,640)}" alt=""></button>`).join("")+`</div></div>`;
+}
+function renderDay(d,plan){
+  const pl=d.plans?d.plans[plan||localStorage.getItem("plan29")||"A"]:null;
+  const key=pl?(plan||localStorage.getItem("plan29")||"A"):null;
+  const stops=pl?pl.stops:d.stops, tips=pl?pl.tips:d.tips, photos=pl?pl.photos:d.photos, hero=pl?pl.hero:d.hero;
+  const td=d.tide;
+  $("#content").innerHTML=`<article class="card">
+   <figure class="hero" style="background-image:url('${img(hero)}')" role="img" aria-label="${esc(d.label)}"><figcaption>${credit(hero)}</figcaption></figure>
+   <div class="dayhead"><div class="kicker">${d.dow}, ${d.id} de dezembro${d.label==="Natal"||d.label==="Réveillon"?" · "+d.label:""}</div>
+     <h2>${d.title}</h2><p>${esc(d.lead)}</p>
+     <div class="tags">${d.tags.map(([c,t])=>`<span class="tag ${c}">${t}</span>`).join("")}</div></div>
+   ${d.plans?`<div class="plans" role="group" aria-label="Escolha o plano">${Object.entries(d.plans).map(([k,v])=>`<button type="button" data-plan="${k}" aria-pressed="${k===key}">${v.label}</button>`).join("")}</div>`:""}
+   <div class="tide${td.good?"":" weak"}"><div class="tide-top"><strong>🌊 Maré baixa às ${td.t.replace(":","h")}</strong><span>${td.h.toFixed(1).replace(".",",")} m${td.where?" · "+td.where:""}</span></div>
+     ${tideSVG(td)}<p class="note">${td.note||"Curva ilustrativa. A faixa amarela marca a melhor hora para estar na água."}</p></div>
+   ${stopsHTML(stops)}
+   <div class="tips"><h4>Dicas</h4><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+   ${photosHTML(photos)}
+  </article>`;
+  $("#mapTitle").textContent=`Mapa do dia ${d.id}`;
+  drawDay(stops);
+}
+function renderOverview(){
+  $("#content").innerHTML=`<article class="card"><div class="dayhead"><div class="kicker">Visão geral</div><h2>Sete dias, <em>uma maré por vez</em></h2>
+   <p>Os passeios de barco ficaram nos dias em que a maré baixa cai no fim da manhã. Toque num dia para ver os detalhes.</p></div>
+   <div class="overview">${DAYS.map(d=>`<button class="ov-row" type="button" data-go="${d.id}"><div class="d">${d.id}<small>${d.dow}</small></div>
+     <div><h3>${d.title.replace(/<[^>]+>/g,"")}</h3><p>${esc(d.lead.split(". ")[0])}.</p></div><span class="lt">🌊 ${d.tide.t.replace(":","h")}</span></button>`).join("")}</div></article>`;
+  drawAll();
+}
+function go(id,scroll){
+  tabs.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===id));
+  const sel=tabs.querySelector(`[data-id="${id}"]`);sel&&sel.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  if(id==="geral")renderOverview();else renderDay(DAYS.find(d=>d.id===id));
+  history.replaceState(null,"","#"+id);
+  if(scroll){const top=$(".days").offsetTop;if(scrollY>top)scrollTo({top})}
+}
+$("#content").addEventListener("click",e=>{
+  const pb=e.target.closest("[data-plan]");if(pb){localStorage.setItem("plan29",pb.dataset.plan);renderDay(DAYS.find(d=>d.id==="29"),pb.dataset.plan);return}
+  const f=e.target.closest("[data-fly]");if(f){const p=P[f.dataset.fly];map.flyTo(p.c,15,{duration:.8});
+    layer.eachLayer(l=>{if(l.getLatLng&&l.getLatLng().lat===p.c[0])l.openPopup()});if(innerWidth<980)$("#map").scrollIntoView({behavior:"smooth",block:"center"});return}
+  const ph=e.target.closest("[data-photo]");if(ph){const k=ph.dataset.photo;$("#lbImg").src=img(k);$("#lbCap").innerHTML=credit(k);lb.showModal();return}
+  const g=e.target.closest("[data-go]");if(g)go(g.dataset.go,true);
+});
+$("#mapAll").onclick=drawAll;
+const lb=$("#lb");lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+
+/* checklist */
+const saved=JSON.parse(localStorage.getItem("jp-check")||"{}");
+$("#checkItems").innerHTML=CHECK.map(([k,t,s])=>`<label><input type="checkbox" data-k="${k}" ${saved[k]?"checked":""}><span>${esc(t)}${s?`<small>${esc(s)}</small>`:""}</span></label>`).join("");
+const prog=()=>{const n=Object.values(saved).filter(Boolean).length;$("#prog").style.width=(n/CHECK.length*100)+"%"};
+$("#checkItems").addEventListener("change",e=>{saved[e.target.dataset.k]=e.target.checked;localStorage.setItem("jp-check",JSON.stringify(saved));prog()});prog();
+
+/* capa e créditos */
+$("#cover").style.backgroundImage=`url('${img("areia_1")}')`;
+$("#credits").innerHTML=Object.entries(PHOTOS).map(([k,p])=>`<li><a href="${p.page}" target="_blank" rel="noopener">${esc(decodeURIComponent(p.page.split("File:")[1]||k).replace(/_/g," "))}</a> · ${esc(p.by)} · ${esc(p.lic)}</li>`).join("");
+
+/* início: dia da viagem ou hash */
+const today=new Date(),dd=String(today.getDate()).padStart(2,"0");
+const start=location.hash.slice(1)||(today.getMonth()===11&&DAYS.some(d=>d.id===dd)?dd:"geral");
+go(DAYS.some(d=>d.id===start)?start:"geral");
+</script>
+</body>
+</html>
